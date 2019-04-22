@@ -1,0 +1,264 @@
+### centos下搭建SS管理端-SSRpanel（前端篇）
+
+本项目源码引用自github：[https://github.com/ssrpanel/ssrpanel](https://github.com/ssrpanel/ssrpanel)  
+
+因为最近VPN被封得厉害，很多小伙伴都无法FQ了，来找我要FQ工具。之前我用linode搭建过一个自用的SS，一直以来都比较稳定，所以也分享给大家用了。（文章：[Linode主机centos7环境下利用SS搭建VPN服务 速度真的非常快](https://www.xiaoweigod.com/network/1018.html)）但是用的人越来越多之后，经常出现无法连接，网速很慢的情况，正好这几天难得有点空余时间，就去逛逛github和各个博客，找一找SS的管理端。
+
+后来在荒岛博客发现了一个很不错的管理界面-SSRPanel。相比起其他的管理端，这个管理端还在不断更新，作者更新也蛮勤快的，感觉前景比较好，装了下，基本OK，界面美观，功能齐全。下面是界面预览：
+
+![pic1](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509932654517758.png)
+
+![pic2](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509932654328948.png)
+
+![pic3](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509932654611443.png)
+
+好了接下来进入正题了。
+
+环境和工具：centos7服务器一台，内存不小于1G；Xshell，root账号和密码，一字不漏地看文章并严格按步骤执行。
+
+#### 1.安装LNMP环境
+
+本项目将会用到Nginx（web程序），php（web解析环境）和mysql（数据库）。其中PHP版本必须是7.1，mysql在5.5以上。其他无要求，系统最好是centos7，博主在centos7上测试正常。
+
+首先用xshell连接到你的服务器，root账户登录
+
+* 登录：
+
+`ssh root@12.34.56.78`
+
+* 安装wget：
+
+`yum -y install wget`
+
+* 然后一键安装LNMP环境：
+
+`wget -c http://soft.vpser.net/lnmp/lnmp1.4.tar.gz && tar zxf lnmp1.4.tar.gz && cd lnmp1.4 && ./install.sh lnmp
+image.png`
+
+按如图方式选择：mysql5.5 php7.1 并设置数据库的root密码。
+
+![pic4](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509939038433502.png)
+
+让安装跑一会儿，具体时间根据你的服务器配置决定。
+
+安装成功会出现如下图：
+
+![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509942028391657.png)
+
+#### 2.创建数据库
+
+下载源码里的数据库：[https://github.com/ssrpanel/ssrpanel/tree/master/sql](https://github.com/ssrpanel/ssrpanel/tree/master/sql)
+
+浏览器中输入：你的服务器地址/phpmyadmin 打开页面，登录账号是root，密码是安装LNMP时候设置的数据库密码。
+
+登录后创建一个名为ssrpanel的数据库，并将刚才下载的数据库导入进去。
+
+![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509943025604532.png)
+
+#### 3.建立一个站点
+
+将你的将域名解析到你的服务器，如没有域名可不解析。切回xshell，ctrl+c取消掉之前lnmp安装完成的提示。然后服务器上执行：
+
+`lnmp vhost add`
+
+![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509943662814585.png)
+
+如图我使用ss.xiaoweigod.com作为域名。如果没有域名那么直接填写IP地址就行了，将网站路径设置为/www/你的网站网址
+
+其他全部选否即可。
+
+#### 4.安装配置前端源码
+
+①安装php的fileinfo扩展：
+
+```
+cd /root/lnmp1.4/src
+tar jxvf php-7.1.7.tar.bz2 && cd php-7.1.7/ext
+cp -r fileinfo/ /usr/local/php/include/php/ext/
+cd /usr/local/php/include/php/ext/fileinfo
+/usr/local/php/bin/phpize
+./configure --with-php-config=/usr/local/php/bin/php-config
+make && make install
+
+#完成后它会生成一个指定包：
+#Installing shared extensions:     /usr/local/php/lib/php/extensions/no-debug-non-zts-20160303/
+
+```
+
+
+②修改php.ini添加fileinfo扩展和禁用prco函数：
+
+`vi /usr/local/php/etc/php.ini`
+
+输入/extension 一直按n，查找到如图这一块地方，按i并加入如下内容：
+
+```
+extension=/usr/local/php/lib/php/extensions/no-debug-non-zts-20160303/fileinfo.so
+```
+
+![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20180602/1527920081428064.png)
+
+按esc然后输入 /proc_ 来查找，按n下一个，按insert在“disable_fuctions”这一栏把proc_开头的函数直接删掉。按esc输入 :wq保存退出。
+
+③重启php：
+
+`service php-fpm restart`
+
+进入你的网站路径
+
+`cd /www/ss.xiaoweigod.com`
+
+④克隆源码：
+```
+yum -y install git
+git clone https://github.com/ssrpanel/ssrpanel.git tmp && mv tmp/.git . && rm -rf tmp && git reset --hard
+```
+
+⑤修改数据库连接密码：
+
+`vi config/database.php`
+
+将mysql一栏中的password修改为你的数据库密码。完成后:wq保存退出。
+
+![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509944741456333.png)
+
+⑥在你的网站路径下配置运行环境：
+
+```
+php composer.phar install
+cp .env.example .env
+php artisan key:generate
+cd .. && chown -R www:www ss.xiaoweigod.com
+```
+
+php artisan key:generate后出现提示框，输入yes，会提示你秘钥创建成功。
+
+⑦接下来修改nginx的网站配置文件，
+
+`vi /usr/local/nginx/conf/vhost/你的域名.conf`
+⑧在root后面你网站的路径加上 /public
+
+备注：server_name 更正一下，不然访问网站不输入www会无法显示
+server_name ss.xiaoweigod.com ss.xiaoweigod.com;
+
+⑨然后在最后的”access_log off；”上面一栏加入如下内容实现伪静态：
+
+```
+location / {
+            try_files $uri $uri/ /index.php$is_args$args;
+        }
+```
+如图：
+
+![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509945410351168.png)
+
+⑩然后修改Nginx的配置文件：
+
+`vi /usr/local/nginx/conf/fastcgi.conf`
+
+将 `fastcgi_param PHP_ADMIN_VALUE "open_basedir=$document_root/:/tmp/:/proc/";` 
+这一栏直接删掉。然后 :wq保存退出。
+
+最后，重启Nginx和php
+
+```
+service nginx restart
+service php-fpm restart
+```
+如果重启nginx报错，请检查nginx的网站配置文件是否有问题，一般都是一些语法错误。
+
+#### 5.添加定时任务
+
+如果没有添加定时任务，那么会产生流量不显示等问题。下面添加一下定时任务
+
+`crontab -e`
+
+加入如下内容(自行修改网站路径)：
+
+```
+* * * * * php /www/ss.xiaoweigod.com/artisan schedule:run >> /dev/null 2>&1
+
+```
+查看定时任务是否生效，定时任务每分钟会执行一次：
+
+`tail -f /var/log/cron`
+
+有如图日志表示生效：
+
+![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20180507/1525671339336700.png)
+
+到这一步都没有报错的话你的前端就安装完成了。直接打开你的域名就显示了。
+
+登录默认账号是admin，密码123456
+
+至此，前端界面安装完毕。
+#### 6.SSRPanel常用设置
+
+
+##### 新版面板的mailgun发信设置
+
+最新版本升级后，一些配置发生了变更，但并没有看到胖虎在更新日志或文档里体现，需要做对应的修改。
+新版邮件配置放到了网站根目录下的 .env 中：
+
+```
+
+MAIL_DRIVER=mailgun  #这个地方原先是填smtp，laravel framework from 5.5 to 5.6后变更后填sendmail也行
+# 下面这坨只在配置smtp或sendmail时有用
+MAIL_HOST=smtp.mailgun.org
+MAIL_PORT=587
+MAIL_USERNAME=postmaster@mg.xiaokeli.me #发信用户名
+MAIL_PASSWORD=123456#邮箱密码
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=sunland@126.com#发信邮箱
+MAIL_FROM_NAME=Xiaokeli#邮件标题
+MAILGUN_DOMAIN=xiaokeli.me  #mailgun配置的域名
+MAILGUN_SECRET=key-123456   #mailgun账户的密钥，配私钥
+```
+新版本使用队列进行邮件异步发送，相应的还需要执行 queue
+
+进入你的网站路径
+
+`cd /www/ss.xiaoweigod.com`
+
+执行queue
+
+`sh queue.sh`
+
+正常后看见日志如：
+
+```
+[root@vultr ss.xiaoweigod.com]# tail -f queue.log 
+[2019-02-16 22:04:29][z6Ig11U3jJ8MnE8EuedYXbTY3Boxxxxx] Processing: App\Mail\resetPassword
+[2019-02-16 22:04:30][z6Ig11U3jJ8MnE8EuedYXbTY3Boxxxxx] Processed:  App\Mail\resetPassword
+```
+
+##### 添加节点
+
+添加节点后发现用户中心看不到所加的节点，原因是没有为节点设置标签
+
+标签影响用户查看/订阅节点信息（用户和节点通过标签进行关联）
+
+##### 自定义开机启动脚本
+
+修改 /etc/rc.d/rc.local 这个文件
+
+例如将 apache、mysql、samba、svn 等这些服务的开机自启动问题一起搞定：
+
+```
+[root@localhost ~]# vim /etc/rc.d/rc.local
+#添加以下命令
+/usr/sbin/apachectl start
+/etc/rc.d/init.d/mysqld start
+/etc/rc.d/init.d/smb start
+/usr/local/subversion/bin/svnserve -d
+
+```
+
+如需要实现FQ的功能，则需要搭建SS后端，在下一篇文章中将会有介绍：[centos下搭建SS管理端-SSRpanel（后端篇）](https://github.com/wandou911/ss/blob/master/ssrpanel_node.md)
+
+
+##### 参考链接1：[centos下搭建SS管理端-SSRpanel（前端篇）](https://www.xiaoweigod.com/network/1363.html)
+
+##### 参考链接2：[使用MailGun发送邮件](http://idleworks.io/notes/mailgun.html)
+
+##### 参考链接3：[SSRpanel搭建相关设置问题](https://sobaigu.com/shadowsocks-ssrpanel-setting.html)
