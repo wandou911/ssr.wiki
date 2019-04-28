@@ -137,7 +137,7 @@ php artisan key:generate后出现提示框，输入yes，会提示你秘钥创�
 `SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: YES) (SQL: select * from `config`)`
 
 说明数据库连接密码不对：
-vi .env
+`vi .env`
 
 ```
 DB_CONNECTION=mysql
@@ -149,11 +149,12 @@ DB_PASSWORD=数据库密码
 DB_STRICT=false
 ```
 
-修改
+修改数据库密码
 
 ⑦接下来修改nginx的网站配置文件，
 
 `vi /usr/local/nginx/conf/vhost/你的域名.conf`
+
 ⑧在root后面你网站的路径加上 /public
 
 备注：server_name 更正一下，不然访问网站不输入www会无法显示
