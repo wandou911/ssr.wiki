@@ -133,6 +133,24 @@ cd .. && chown -R www:www ss.xiaoweigod.com
 
 php artisan key:generate后出现提示框，输入yes，会提示你秘钥创建成功。
 
+如果出错：
+`SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: YES) (SQL: select * from `config`)`
+
+说明数据库连接密码不对：
+vi .env
+
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ssrpanel
+DB_USERNAME=root
+DB_PASSWORD=数据库密码
+DB_STRICT=false
+```
+
+修改
+
 ⑦接下来修改nginx的网站配置文件，
 
 `vi /usr/local/nginx/conf/vhost/你的域名.conf`
