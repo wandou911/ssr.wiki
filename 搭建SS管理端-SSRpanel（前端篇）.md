@@ -273,7 +273,7 @@ MAILGUN_SECRET=key-123456   #mailgun账户的密钥，配私钥
 
 ```
 
-如需要实现FQ的功能，则需要搭建SS后端，在下一篇文章中将会有介绍：[centos下搭建SS管理端-SSRpanel（后端篇）](https://github.com/wandou911/ss/blob/master/ssrpanel_node.md)
+如需要实现FQ的功能，则需要搭建SS后端，在下一篇文章中将会有介绍：[centos下搭建SS管理端-SSRpanel（后端篇）](https://github.com/wandou911/ssr/wiki/搭建SS管理端-SSRpanel（后端篇）)
 
 
 ##### 参考链接1：[centos下搭建SS管理端-SSRpanel（前端篇）](https://www.xiaoweigod.com/network/1363.html)
