@@ -55,6 +55,6 @@ python server.py
 
 
 如需对多台服务服务器进行统一管理，需要搭建远程节点，请看下一篇：
-[centos下搭建SS管理端-SSRpanel（远程节点篇）](https://github.com/wandou911/ss/blob/master/ssrpanel_remote_node.md)
+[centos下搭建SS管理端-SSRpanel（远程节点篇）](https://github.com/wandou911/ssr/wiki/搭建SS管理端-SSRpanel（远程节点篇）)
 
 ######参考链接：[centos下搭建SS管理端-SSRpanel（后端篇）](https://www.xiaoweigod.com/network/1379.html)
