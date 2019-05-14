@@ -1,12 +1,12 @@
 ## centos下搭建SS管理端-SSRpanel（远程节点篇）
 
-接前文：[centos下搭建SS管理端-SSRpanel（后端篇）](https://github.com/wandou911/ssr/wiki/centos下搭建SS管理端-SSRpanel（后端篇）)
+接前文：[centos下搭建SS管理端-SSRpanel（后端篇）](https://github.com/wandou911/ssr/wiki/搭建SS管理端-SSRpanel（后端篇）)
 
 前面两篇文章我们搭建了前端和后端，我们已经可以成功FQ了。但是如果有多台FQ服务器而不是同一个IP地址呢，我们如何来管理多台服务器？
 
 原理很简单，就是后端服务器（FQ服务端，节点）和前端服务器（网页服务器）共用一个数据库，而且ssrpanel也支持多个节点共用一个数据库。
 
-我们可以选择一台服务器作为前端和数据库服务器，具体安装方法请看：[centos下搭建SS管理端-SSRpanel（前端篇)](https://github.com/wandou911/ssr/wiki/centos下搭建SS管理端-SSRpanel（前端篇）)
+我们可以选择一台服务器作为前端和数据库服务器，具体安装方法请看：[centos下搭建SS管理端-SSRpanel（前端篇)](https://github.com/wandou911/ssr/wiki/搭建SS管理端-SSRpanel（前端篇）)
 
 搭建完成前端后我们有了一台网页服务器，并且安装了数据库环境，并导入了默认数据库。
 
