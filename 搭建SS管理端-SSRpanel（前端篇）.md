@@ -1,5 +1,7 @@
 ### centos下搭建SS管理端-SSRpanel（前端篇）
 
+2019.05.16更新，作者闭源开发，源码已删除
+
 本项目源码引用自github：[https://github.com/ssrpanel/ssrpanel](https://github.com/ssrpanel/ssrpanel)  
 
 因为最近VPN被封得厉害，很多小伙伴都无法FQ了，来找我要FQ工具。之前我用linode搭建过一个自用的SS，一直以来都比较稳定，所以也分享给大家用了。（文章：[Linode主机centos7环境下利用SS搭建VPN服务 速度真的非常快](https://www.xiaoweigod.com/network/1018.html)）但是用的人越来越多之后，经常出现无法连接，网速很慢的情况，正好这几天难得有点空余时间，就去逛逛github和各个博客，找一找SS的管理端。
