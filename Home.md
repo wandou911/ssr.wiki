@@ -32,6 +32,25 @@ http://www.xiaokeli.me
 
 
 
+2019年5月16日更新。免费资源有速度限制，建议每个有条件的人都学习一下自己搭建服务器，学一门技能有备无患。
+
+日本节点：
+
+服务器：ssr1.xiaokeli.info 远程端口：10890 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
+
+协议：origin 协议参数： 混淆方式：plain 混淆参数： 本地端口：1080
+
+美国节点：
+
+服务器：ssr2.xiaokeli.info 远程端口：10890 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
+
+协议：origin 协议参数： 混淆方式：plain 混淆参数： 本地端口：1080
+
+服务器：ssr3.xiaokeli.info 远程端口：10890 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
+
+协议：origin 协议参数： 混淆方式：plain 混淆参数： 本地端口：1080
+
+
 **SSR客户端下载：**
 
 第一次电脑系统使用SSR/SS客户端时，如果提示你需要安装NET Framework 4.0，网上搜一下这个东西，安装一下即可。NET Framework 4.0是SSR/SS的运行库，没有这个SSR/SS客户端无法正常运行。有的电脑系统可能会自带NET Framework 4.0。
