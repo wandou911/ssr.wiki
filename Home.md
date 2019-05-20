@@ -36,19 +36,17 @@ http://www.xiaokeli.me
 
 日本节点：
 
-服务器：ssr1.xiaokeli.info 远程端口：10890 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
+服务器：ssr1.xiaokeli.info 远程端口：18997 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
 
 协议：origin 协议参数： 混淆方式：plain 混淆参数： 本地端口：1080
 
 美国节点：
 
-服务器：ssr2.xiaokeli.info 远程端口：10890 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
+服务器：ssr2.xiaokeli.info 远程端口：18997 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
 
 协议：origin 协议参数： 混淆方式：plain 混淆参数： 本地端口：1080
 
-服务器：ssr3.xiaokeli.info 远程端口：10890 密码：xiaokeli.me 加密方法：aes-256-cfb 路由：绕过局域网及中国大陆地址
 
-协议：origin 协议参数： 混淆方式：plain 混淆参数： 本地端口：1080
 
 
 **SSR客户端下载：**
