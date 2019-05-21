@@ -335,6 +335,47 @@ server {
 
 困扰了很久 后来就把这段配置文件删除了，支付可以正常回调，自动完成订单
 
+##### 设置守护进程
+
+shadowsocksr如果用上面的方式运行，那么关掉命令行窗口之后进程就会被杀死，如果用nohup或者&之类的也有可能在后台运行的时候被杀死，所以最好还是设置成守护进程。
+
+添加一个配置文件：
+
+`vi /etc/systemd/system/shadowsocksr.service`
+
+加入以下配置
+
+```
+[Unit]
+Description=ShadowsocksR server
+After=syslog.target
+After=network.target
+
+[Service]
+LimitCORE=infinity
+LimitNOFILE=512000
+LimitNPROC=512000
+Type=simple
+WorkingDirectory=/var/www/shadowsocksr
+ExecStart=/usr/bin/python /root/shadowsocksr/server.py
+ExecReload=/bin/kill -s HUP $MAINPID
+ExecStop=/bin/kill -s TERM $MAINPID
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+Alias=ssr
+```
+
+然后就可以通过守护进程的方式启动了：
+
+```
+# 启动ssr
+systemctl start shadowsocksr
+
+# 设置开机自启
+systemctl enable shadowsocksr
+```
 ##### 自定义开机启动脚本
 
 修改 /etc/rc.d/rc.local 这个文件
