@@ -49,7 +49,7 @@ image.png`
 
 #### 2.创建数据库
 
-下载源码里的数据库：[https://github.com/ssrpanel/ssrpanel/tree/master/sql](https://github.com/ssrpanel/ssrpanel/tree/master/sql)
+下载源码里的数据库：[https://github.com/wandou911/SSRPanel/tree/master/sql](https://github.com/wandou911/SSRPanel/tree/master/sql)
 
 浏览器中输入：你的服务器地址/phpmyadmin 打开页面，登录账号是root，密码是安装LNMP时候设置的数据库密码。
 
@@ -113,7 +113,7 @@ extension=/usr/local/php/lib/php/extensions/no-debug-non-zts-20160303/fileinfo.s
 ④克隆源码：
 ```
 yum -y install git
-git clone https://github.com/ssrpanel/ssrpanel.git tmp && mv tmp/.git . && rm -rf tmp && git reset --hard
+git clone https://github.com/wandou911/SSRPanel.git tmp && mv tmp/.git . && rm -rf tmp && git reset --hard
 ```
 
 ⑤修改数据库连接密码：
@@ -160,7 +160,7 @@ DB_STRICT=false
 ⑧在root后面你网站的路径加上 /public
 
 备注：server_name 更正一下，不然访问网站不输入www会无法显示
-server_name ss.xiaoweigod.com ss.xiaoweigod.com;
+server_name www.ss.xiaoweigod.com ss.xiaoweigod.com;
 
 ⑨然后在最后的”access_log off；”上面一栏加入如下内容实现伪静态：
 
@@ -259,6 +259,82 @@ MAILGUN_SECRET=key-123456   #mailgun账户的密钥，配私钥
 
 标签影响用户查看/订阅节点信息（用户和节点通过标签进行关联）
 
+##### 添加https
+
+###### 安装 Let’s Encrypt
+
+`yum install letsencrypt`
+
+
+###### 使用 Let’s Encrypt 获取证书
+
+Let's Encrypt在验证的过程中会占用443端口，所以需要暂时关闭nginx以释放端口。
+
+```
+# 停止 nginx，释放端口
+systemctl stop nginx
+
+# 获取证书
+letsencrypt certonly --standalone
+
+# 同意条款之后，输入域名，两个以上的域名用空格隔开
+ss.xiaoweigod.com www.ss.xiaoweigod.com 
+
+```
+
+###### 使用证书
+
+nginx的配置文件 /usr/local/nginx/conf/vhost/xxx.conf ，只要往里面添加一个433端口的server即可：
+
+```
+# 编辑配置文件
+vi /usr/local/nginx/conf/vhost/你的域名.conf
+
+# 添加443端口以及ssl证书路径
+server {
+    listen 80;
+    listen                443   ssl;
+    server_name www.ss.xiaoweigod.com ss.xiaoweigod.com;
+    ssl_certificate       /etc/letsencrypt/live/ss.xiaoweigod.com/cert.pem;
+    ssl_certificate_key   /etc/letsencrypt/live/ss.xiaoweigod.com/privkey.pem;
+}
+
+# 重启nginx
+systemctl restart nginx
+
+```
+此时可以在浏览器中输入 https://域名 ，进行访问，如本站是 https://ss.xiaoweigod.com
+
+###### 证书更新
+
+```
+
+# 停止 Nginx, 释放端口
+systemctl stop nginx
+
+# 更新证书
+letsencrypt certonly --standalone
+
+# 启动 Nginx
+systemctl start nginx
+```
+
+linux 有自带的定时任务管理器 cron，也可以用来设置定时更新证书，这样就不用一直惦记着了
+
+###### 支付宝支付成功不回调
+
+之前配置了http强转为https 导致支付宝不回调
+
+```
+server {
+      listen 80;
+      server_name www.ss.xiaoweigod.com ss.xiaoweigod.com;
+      return 301 https://$server_name$request_uri;
+}
+```
+
+困扰了很久 后来就把这段配置文件删除了，支付可以正常回调，自动完成订单
+
 ##### 自定义开机启动脚本
 
 修改 /etc/rc.d/rc.local 这个文件
@@ -283,3 +359,7 @@ MAILGUN_SECRET=key-123456   #mailgun账户的密钥，配私钥
 ##### 参考链接2：[使用MailGun发送邮件](http://idleworks.io/notes/mailgun.html)
 
 ##### 参考链接3：[SSRpanel搭建相关设置问题](https://sobaigu.com/shadowsocks-ssrpanel-setting.html)
+
+##### 参考链接4: [ssrpanel：搭建shadowsocksr流量监控和用户管理面板](https://www.wenjinyu.me/zh/ssrpanel-shadowsocksr-ssr-users-management-monitoring/)
+
+##### 参考链接5: [使用 Let's Encrypt 为网站制作ssl加密，启用https协议](https://www.wenjinyu.me/zh/letsencrypt-ssl-https-site/)
