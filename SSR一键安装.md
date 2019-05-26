@@ -42,19 +42,35 @@ yum -y install wget
 
 * 提示选择哪个版本安装，我们输入2后按回车，即选择SSR安装。
 
+![选择版本](https://ssr.tools/wp-content/uploads/2018-07-12_154217.jpg)
+
 * 然后会提示设置SSR密码，输入自定义密码后按回车，建议不要使用默认密码。
+
+![设置密码](https://ssr.tools/wp-content/uploads/2018-07-12_154332.jpg)
 
 * 接下来选择SSR要使用的服务器端口，随便输入一个，也可以默认回车。
 
+![设置端口](https://ssr.tools/wp-content/uploads/2018-07-12_154422.jpg)
+
 * 然后选择加密方式，如果选择chacha20的话，就输入对应序号12，按回车继续
+
+![设置加密方式](https://ssr.tools/wp-content/uploads/2018-07-12_154549.jpg)
 
 * 接下来选择协议，建议选择自auth_aes128_md5开始的以下的几种，输入对应序号按回车。
 
+![选择协议](https://ssr.tools/wp-content/uploads/2018-07-12_154640.jpg)
+
 * 然后选择混淆方式，如下图所示，选择好后按回车。
+
+![混淆方式](https://ssr.tools/wp-content/uploads/2018-07-12_154714.jpg)
 
 * 以上参数选择完成后，按任意键开始安装。
 
+![开始安装](https://ssr.tools/wp-content/uploads/2018-07-12_154823.jpg)
+
 * 安装完成后，会有如下图安装成功的提示，记住刚才设置的各项参数，在客户端连接时需要用到
+
+![安装完成](https://ssr.tools/wp-content/uploads/2018-07-12_155328.jpg)
 
 * 经过以上几个简单的参数选择后，SSR服务器端已经自动安装成功了。保险期见，输入reboot重启VPS服务器，SSR会自动随系统重启
 
@@ -76,4 +92,3 @@ SSR状态：
 ```
 
 另外如果需要更改SSR的相关配置参数，配置文件位置在：/etc/shadowsocks-r/config.json
-
