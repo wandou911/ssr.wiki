@@ -4,12 +4,76 @@
 
 综合考虑性价比、使用方便程度、连接速度等几个方面，[Vultr](https://www.vultr.com/?ref=7236384)和[搬瓦工](https://bandwagonhost.com/aff.php?aff=19935)是搭建Shadowsocks不错的选择
 
-搬瓦工官方网站：
+### 搬瓦工官方网站：
 
 [![搬瓦工](https://ssr.tools/wp-content/uploads/Banwagonhost.png)](https://bandwagonhost.com/aff.php?aff=19935)
 
-Vultr官方网站：
+### Vultr官方网站：
 
 Vultr （vultr在2019年1月的最新活动，针对新用户，直接送50美元！vultr全球15个服务器位置可选，KVM框架，最低2.5美元/月。支持支付宝和paypal付款。）
 
-<a href="https://www.vultr.com/?ref=7887711-4F"><img src="https://www.vultr.com/media/banner_1.png" width="728" height="90"></a>)
+<a href="https://www.vultr.com/?ref=7887711-4F"><img src="https://www.vultr.com/media/banner_1.png" width="728" height="90"></a>
+
+### OneVPS官方网站
+
+[https://www.onevps.com](https://www.onevps.com/portal/aff.php?aff=3257)
+
+# SSR一键安装 （CentOS 7为例）
+
+
+## 安装流程
+
+1 登录 VPS服务器
+
+2 登录成功后，依次输入一下三条命令：
+
+```
+wget --no-check-certificate -O shadowsocks-all.sh https://raw.githubusercontent.com/teddysun/shadowsocks_install/master/shadowsocks-all.sh
+chmod +x shadowsocks-all.sh
+./shadowsocks-all.sh 2>&1 | tee shadowsocks-all.log
+```
+
+提示：如果输入第一条命令，出现找不到wget之类，说明系统没有预装wget，先运行以下命令安装wget：
+```
+yum -y install wget
+```
+
+3 接下来有几个参数需要选择，依次为：
+
+* 提示选择哪个版本安装，我们输入2后按回车，即选择SSR安装。
+
+* 然后会提示设置SSR密码，输入自定义密码后按回车，建议不要使用默认密码。
+
+* 接下来选择SSR要使用的服务器端口，随便输入一个，也可以默认回车。
+
+* 然后选择加密方式，如果选择chacha20的话，就输入对应序号12，按回车继续
+
+* 接下来选择协议，建议选择自auth_aes128_md5开始的以下的几种，输入对应序号按回车。
+
+* 然后选择混淆方式，如下图所示，选择好后按回车。
+
+* 以上参数选择完成后，按任意键开始安装。
+
+* 安装完成后，会有如下图安装成功的提示，记住刚才设置的各项参数，在客户端连接时需要用到
+
+* 经过以上几个简单的参数选择后，SSR服务器端已经自动安装成功了。保险期见，输入reboot重启VPS服务器，SSR会自动随系统重启
+
+SSR服务端安装成功后，就可以在电脑、手机、路由器等设备的SSR客户端上，按照以上设置的各项参数进行连接了。
+
+# SSR常用命令
+
+```
+启动SSR：
+/etc/init.d/shadowsocks-r start
+退出SSR：
+/etc/init.d/shadowsocks-r stop
+重启SSR：
+/etc/init.d/shadowsocks-r restart
+SSR状态：
+/etc/init.d/shadowsocks-r status
+卸载SSR：
+./shadowsocks-all.sh uninstall
+```
+
+另外如果需要更改SSR的相关配置参数，配置文件位置在：/etc/shadowsocks-r/config.json
+
