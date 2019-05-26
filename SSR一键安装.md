@@ -92,3 +92,5 @@ SSR状态：
 ```
 
 另外如果需要更改SSR的相关配置参数，配置文件位置在：/etc/shadowsocks-r/config.json
+
+### 参考链接：[SSR 一键安装脚本](https://ssr.tools/31)
