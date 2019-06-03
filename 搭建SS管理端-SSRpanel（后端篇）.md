@@ -25,6 +25,17 @@ tmux new-session -s xiaoweigod
 
 ps:如果你在安装过程中关闭了命令行窗口可以用 tmux a -t xiaoweigod来恢复）
 
+
+设置市区
+
+```
+# timedatectl list-timezones # 列出所有时区
+
+# timedatectl set-local-rtc 1 # 将硬件时钟调整为与本地时钟一致, 0 为设置为 UTC 时间
+# timedatectl set-timezone Asia/Shanghai # 设置系统时区为上海
+```
+
+
 ```
 cd ~
 yum -y update
