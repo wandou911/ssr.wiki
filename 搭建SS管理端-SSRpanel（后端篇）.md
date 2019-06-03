@@ -10,7 +10,20 @@
 
 如图节点Node_ID为1。
 
+首先用xshell连接到你的服务器，root账户登录，安装一个tmux，用于执行多任务，可以提高工作效率，并能使支持程序挂机运行。(注：centos6无法快捷安装tmux，需要去github克隆源码)
 接下来安装ss环境和ss服务端。
+
+```
+yum -y install tmux
+```
+
+创建一个会话窗口：
+
+```
+tmux new-session -s xiaoweigod
+```
+
+ps:如果你在安装过程中关闭了命令行窗口可以用 tmux a -t xiaoweigod来恢复）
 
 ```
 cd ~
