@@ -34,14 +34,11 @@
 
 * 然后一键安装LNMP环境：
 
-`wget -c http://soft.vpser.net/lnmp/lnmp1.4.tar.gz && tar zxf lnmp1.4.tar.gz && cd lnmp1.4 && ./install.sh lnmp
-image.png`
+`wget -c http://soft.vpser.net/lnmp/lnmp1.4.tar.gz && tar zxf lnmp1.4.tar.gz && cd lnmp1.4 && ./install.sh lnmp`
 
-上面脚本有问题，用下面这个
+上面命令如果安装失败，用下面这个
 
-```
-wget -c http://soft.vpser.net/lnmp/lnmp1.6.tar.gz && tar zxf lnmp1.6.tar.gz && cd lnmp1.6 && ./install.sh lnmp
-```
+`wget -c http://soft.vpser.net/lnmp/lnmp1.6.tar.gz && tar zxf lnmp1.6.tar.gz && cd lnmp1.6 && ./install.sh lnmp`
 
 按如图方式选择：mysql5.5 php7.1 并设置数据库的root密码。
 
