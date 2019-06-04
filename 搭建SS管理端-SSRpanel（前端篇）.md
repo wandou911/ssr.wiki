@@ -37,6 +37,12 @@
 `wget -c http://soft.vpser.net/lnmp/lnmp1.4.tar.gz && tar zxf lnmp1.4.tar.gz && cd lnmp1.4 && ./install.sh lnmp
 image.png`
 
+上面脚本有问题，用下面这个
+
+```
+wget -c http://soft.vpser.net/lnmp/lnmp1.6.tar.gz && tar zxf lnmp1.6.tar.gz && cd lnmp1.6 && ./install.sh lnmp
+```
+
 按如图方式选择：mysql5.5 php7.1 并设置数据库的root密码。
 
 ![pic4](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509939038433502.png)
