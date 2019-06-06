@@ -156,7 +156,7 @@ server {
   server_name demo.mydomain.com;
 
   charset utf-8;
-  root /opt/www/demo.mydomain.com;
+  root /www/demo.mydomain.com;
   index index.html index.htm;
 
   access_log  /var/log/nginx/demo.mydomain.com_access.log;
@@ -181,7 +181,80 @@ server {
 systemctl restart nginx
 
 ```
-此时可以在浏览器中输入 https://域名 ，进行访问，如本站是 https://ss.xiaoweigod.com
+
+ps: 全局替换：`:%s/vivian/sky/g（等同于 :g/vivian/s//sky/g） 替换每一行中所有 vivian 为 sky`
+
+此时可以在浏览器中输入 https://域名 ，进行访问，如本站是 https://cloudus02.xiaokeli.info
+
+## 配置Nginx端口转发
+```
+server {
+  listen 443 ssl;
+``` 
+ 这里改为:listen 22345 ssl;
+  
+重启nginx：
+
+`nginx -s reload`
+
+## 配置SSR端口转发
+
+```
+ vi user-config.json 
+ # 修改additional_ports
+ # additional_ports_only：ture
+ # "redirect": "*:443#127.0.0.1:22345" 这里22345和nginx保持一致,
+{
+    "server": "0.0.0.0",
+    "server_ipv6": "::",
+    "server_port": 443,
+    "local_address": "127.0.0.1",
+    "local_port": 1080,
+
+    "password": "m56",
+    "method": "aes-128-ctr",
+    "protocol": "auth_aes128_md5",
+    "protocol_param": "",
+    "obfs": "tls1.2_ticket_auth_compatible",
+    "obfs_param": "",
+    "speed_limit_per_con": 0,
+    "speed_limit_per_user": 0,
+
+    "additional_ports" : {"443": {
+          "passwd": "xiaokeli.info",
+          "method": "aes-128-ctr",
+          "protocol": "auth_aes128_md5",
+          "protocol_param": "#",
+          "obfs": "tls1.2_ticket_auth",
+          "obfs_param": ""
+      }
+    },
+    "additional_ports_only" : true, // only works under multi-user mode
+    "timeout": 120,
+    "udp_timeout": 60,
+    "dns_ipv6": false,
+    "connect_verbose_info": 1,
+    "redirect": "*:443#127.0.0.1:22345",
+    "fast_open": false
+}
+
+```
+
+重启ssr：
+
+```
+cd cd /root/shadowsocksr/
+sh stop.sh
+python server.py
+```
+
+如下图说明一切正常，如果不正常 根据报错修改
+
+![](http://ww3.sinaimg.cn/large/006tNc79ly1g3rgnmac8jj319k0ag7cs.jpg)
+
+## 测试网站是否正常
+
+此时可以在浏览器中输入 https://域名 ，进行访问，如本站是 https://cloudus02.xiaokeli.info
 
 ## 静态index
 
