@@ -150,3 +150,5 @@ bash tcp_nanqinlang-1.3.2.sh
 #### 参考链接1：[centos下搭建SS管理端-SSRpanel（后端篇）](https://www.xiaoweigod.com/network/1379.html)
 
 #### 参考链接2：[南浪琴版暴力魔改BBR一键安装脚本](https://ssr.tools/550)
+
+#### 参考链接3: [CentOS7修改时区的正确姿势](https://www.jianshu.com/p/ab82790836df?utm_campaign=maleskine&utm_content=note&utm_medium=seo_notes&utm_source=recommendation)
