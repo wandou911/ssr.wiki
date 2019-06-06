@@ -79,6 +79,25 @@ server {
 
 好了，我们刚好刚刚把解析好的域名写进去我们的 nginx 的配置里面，也重启了 nginx 服务，下面就直接输入http://static.naice.me/，就可以访问到我们刚才写的静态网页，是不是有点小激动？？
 
+问题：[Nginx出现403 forbidden](https://blog.csdn.net/qq_35843543/article/details/81561240)
+
+原因：SELinux设置为开启状态（enabled）的原因。
+
+1 查看当前selinux的状态。
+
+ `/usr/sbin/sestatus`
+
+2 将SELINUX=enforcing 修改为 SELINUX=disabled 状态。
+
+vi /etc/selinux/config
+
+ #SELINUX=enforcing
+ SELINUX=disabled
+
+3重启生效。reboot。
+
+`reboot`
+
 
 
 ## 添加Https
