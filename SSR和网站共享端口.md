@@ -52,12 +52,15 @@ cd /etc/nginx/conf.d/
 `vi static-naice-me.conf` （我的顶级域名是naice.me通过解析子域名 `static.naice.me`，所以就起了这个static-naice-me.conf 名字的文件），然后你就进入了一个 vi 编辑的环境，按下 键盘的i 键，就可以写入内容，写入以下内容
 ```
 server {
-  server_name static.naice.me; // 你的域名或者 ip
-  root /www/static-web/static-web; // 你的克隆到的项目路径
-  index index.html; // 显示首页
-  location ~* ^.+\.(jpg|jpeg|gif|png|ico|css|js|pdf|txt){
-    root /www/static-web/static-web;
-  } // 静态文件访问
+    listen       80;
+    server_name  cloudus02.xiaokeli.info;
+
+    #charset koi8-r;
+    #access_log  /var/log/nginx/host.access.log  main;
+
+    root   /www/002;
+    index  index.php index.html index.htm;
+
 }
 ```
 写入内容之后，按下esc然后输入:wq！来保存你编辑的内容。
@@ -77,7 +80,7 @@ server {
 如下图：
 ![](https://segmentfault.com/img/bVSagJ?w=826&h=682)
 
-好了，我们刚好刚刚把解析好的域名写进去我们的 nginx 的配置里面，也重启了 nginx 服务，下面就直接输入http://static.naice.me/，就可以访问到我们刚才写的静态网页，是不是有点小激动？？
+好了，我们刚好刚刚把解析好的域名写进去我们的 nginx 的配置里面，也重启了 nginx 服务，下面就直接输入http://cloudus02.xiaokeli.info/，就可以访问到我们刚才写的静态网页，是不是有点小激动？？
 
 问题：[Nginx出现403 forbidden](https://blog.csdn.net/qq_35843543/article/details/81561240)
 
