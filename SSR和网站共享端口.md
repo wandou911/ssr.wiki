@@ -1,0 +1,249 @@
+## 安装nginx
+
+步骤 1: 添加 yum 源
+
+```
+rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm
+```
+
+步骤 2: 安装
+
+`yum install nginx`
+
+步骤 3: 配置 Nginx 服务
+
+设置开机启动
+
+`$ sudo systemctl enable nginx`
+
+启动服务
+
+`$ systemctl start nginx`
+
+停止服务
+
+`$ systemctl restart nginx`
+
+
+
+## 部署网站
+
+
+克隆一个模版
+
+```
+cd
+git clone https://github.com/Wuchenwcf/Web-templates.git
+
+cd /
+mkdir www
+cd www/
+cp -r /root/Web-templates/349套HTML5+CSS3各行各业网站模板/001/ ./
+```
+
+配置Nginx
+
+```
+cd /etc/nginx/conf.d/
+
+```
+
+通过 ls查看配置文件，（你之前没有配置过，下面就是空的了），然后通过 vi 命令新建一个配置文件，例如：
+`vi static-naice-me.conf` （我的顶级域名是naice.me通过解析子域名 `static.naice.me`，所以就起了这个static-naice-me.conf 名字的文件），然后你就进入了一个 vi 编辑的环境，按下 键盘的i 键，就可以写入内容，写入以下内容
+```
+server {
+  server_name static.naice.me; // 你的域名或者 ip
+  root /www/static-web/static-web; // 你的克隆到的项目路径
+  index index.html; // 显示首页
+  location ~* ^.+\.(jpg|jpeg|gif|png|ico|css|js|pdf|txt){
+    root /www/static-web/static-web;
+  } // 静态文件访问
+}
+```
+写入内容之后，按下esc然后输入:wq！来保存你编辑的内容。
+
+退出之后我们需要通过命令行重启 nginx服务
+
+`nginx -s reload`
+
+域名解析
+域名解析是把域名指向网站空间IP，让人们通过注册的域名可以方便地访问到网站的一种服务，
+下面简单说说一下域名解析的操作，你拥有了一个域名然后，进入 dnspod,没有的话账号的话， 直接注册登录，然后进到控制台
+
+添加域名
+
+添加 a记录
+
+如下图：
+![](https://segmentfault.com/img/bVSagJ?w=826&h=682)
+
+好了，我们刚好刚刚把解析好的域名写进去我们的 nginx 的配置里面，也重启了 nginx 服务，下面就直接输入http://static.naice.me/，就可以访问到我们刚才写的静态网页，是不是有点小激动？？
+
+
+
+## 添加Https
+
+###### 安装 Let’s Encrypt
+
+yum install -y epel-release
+
+`yum install letsencrypt`
+
+
+这一步时,出现问题
+`ImportError: No module named 'requests.packages.urllib3'`
+查了万能的谷歌,发现是python的模块版本的问题,运行以下命令后,成功解决
+
+```
+pip install requests urllib3 pyOpenSSL --force --upgrade
+pip install --upgrade --force-reinstall 'requests==2.6.0'
+```
+
+###### 使用 Let’s Encrypt 获取证书
+
+Let's Encrypt在验证的过程中会占用443端口，所以需要暂时关闭nginx以释放端口。
+
+```
+# 停止 nginx，释放端口
+systemctl stop nginx
+
+# 获取证书
+letsencrypt certonly --standalone
+
+# 同意条款之后，输入域名，两个以上的域名用空格隔开
+ss.xiaoweigod.com www.ss.xiaoweigod.com 
+
+```
+
+###### 使用证书
+
+nginx的配置文件 /etc/nginx/conf.d ，只要往里面添加一个433端口的server即可：
+
+```
+# 编辑配置文件
+vi /etc/nginx/conf.d/你的域名.conf
+
+# 添加443端口以及ssl证书路径
+server {
+listen 80;
+server_name demo.mydomain.com;
+rewrite ^ https://$server_name$request_uri? permanent;
+}
+server {
+  listen 443 ssl;
+  server_name demo.mydomain.com;
+
+  charset utf-8;
+  root /opt/www/demo.mydomain.com;
+  index index.html index.htm;
+
+  access_log  /var/log/nginx/demo.mydomain.com_access.log;
+  error_log  /var/log/nginx/demo.mydomain.com_error.log;
+
+  # letsencrypt生成的文件
+  ssl_certificate /etc/letsencrypt/live/demo.mydomain.com/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/demo.mydomain.com/privkey.pem;
+
+  ssl_session_timeout 1d;
+  ssl_session_cache shared:SSL:50m;
+  ssl_session_tickets on;
+
+
+  ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+  # 一般推荐使用的ssl_ciphers值: https://wiki.mozilla.org/Security/Server_Side_TLS
+  ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:kEDH+AESGCM:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA:ECDHE-ECDSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA:DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:DHE-RSA-AES256-SHA:AES128-GCM-SHA256:AES256-GCM-SHA384:AES128:AES256:AES:DES-CBC3-SHA:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK';
+  ssl_prefer_server_ciphers on;
+}
+
+# 重启nginx
+systemctl restart nginx
+
+```
+此时可以在浏览器中输入 https://域名 ，进行访问，如本站是 https://ss.xiaoweigod.com
+
+## 静态index
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no"/>
+    <title>nginx 静态网站部署</title> 
+    <style>
+        html,body{
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center
+        }
+        h1, a{
+            color: #fafafa;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>nginx静态网站部署实例<br/><a href="http://blog.naice.me/">naice blog</a></h1>
+</body>
+</html>
+```
+
+## 配置nginx端口
+
+
+
+#### 参考文献
+
+##### 1 [SSR与网站共用443端口](https://tanst.net/45.html)
+
+##### 2 [单端口多用户教程 （91vps版）](https://github.com/Anankke/SSPanel-Uim/wiki/单端口多用户教程-（91vps版）)
+
+##### 3 [拿Nginx 部署你的静态网页](https://segmentfault.com/a/1190000010487262)
+
+##### 4 [CentOS 7 下 yum 安装和配置 Nginx](https://qizhanming.com/blog/2018/08/06/how-to-install-nginx-on-centos-7)
+
+##### 5 [CentOS7下nginx安装使用Let’s Encrypt证书的完整过程](https://ruby-china.org/topics/31942)
+
+
+echo "https://cloud02.xiaokeli.info:2333 {
+ root /usr/local/caddy/www/ssr
+ timeouts none
+ tls wandou911@gmail.com
+ gzip
+}" > /usr/local/caddy/Caddyfile
+
+echo "http://cloud02.xiaokeli.info:2333 {
+ root /usr/local/caddy/www/ssr
+ timeouts none
+ gzip
+}" > /usr/local/caddy/Caddyfile
+
+
+"additional_ports" : {
+    "80": {
+        "passwd": "password",
+        "method": "aes-128-ctr",
+        "protocol": "auth_aes128_md5",
+        "protocol_param": "#",
+        "obfs": "tls1.2_ticket_auth",
+        "obfs_param": ""
+    },
+    "443": {
+        "passwd": "password", "method": "aes-128-ctr",
+        "protocol": "auth_aes128_sha1",
+        "protocol_param": "#",
+        "obfs": "tls1.2_ticket_auth",
+        "obfs_param": ""
+    }
+},
+
+"additional_ports" : {      "80": {          "passwd": "pubpassword",          "method": "aes-128-ctr",          "protocol": "auth_aes128_md5",          "protocol_param": "#",          "obfs": "tls1.2_ticket_auth_compatible",          "obfs_param": ""      },      "443": {          "passwd": "pubpassword",          "method": "aes-128-ctr",          "protocol": "auth_aes128_md5",          "protocol_param": "#",          "obfs": "tls1.2_ticket_auth_compatible",          "obfs_param": ""      }  }, 
+
+
+
+"additional_ports" : {"443": {"passwd": "xiaokeli.info", "method": "aes-128-ctr", "protocol": "auth_aes128_md5", "protocol_param": "#", "obfs": "tls1.2_ticket_auth", "obfs_param": "" }  }, 
