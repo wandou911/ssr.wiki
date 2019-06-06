@@ -23,7 +23,7 @@ yum -y install tmux
 tmux new-session -s xiaoweigod
 ```
 
-ps:如果你在安装过程中关闭了命令行窗口可以用 tmux a -t xiaoweigod来恢复）
+ps:如果你在安装过程中关闭了命令行窗口可以用 `tmux a -t xiaoweigod`来恢复）
 
 
 设置市区
