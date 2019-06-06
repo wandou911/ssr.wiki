@@ -34,6 +34,19 @@ ps:如果你在安装过程中关闭了命令行窗口可以用 `tmux a -t xiaow
 # timedatectl set-local-rtc 1 # 将硬件时钟调整为与本地时钟一致, 0 为设置为 UTC 时间
 # timedatectl set-timezone Asia/Shanghai # 设置系统时区为上海
 ```
+如果时间还是不对，自行设置
+
+```
+# timedatectl  set-timezone UTC
+
+#  timedatectl set-time "YYYY-MM-DD HH:MM:SS"
+
+#  timedatectl set-time   "HH:MM:SS"
+
+# timedatectl
+```
+
+
 
 
 ```
