@@ -16,9 +16,16 @@ rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0
 
 `$ sudo systemctl enable nginx`
 
+
 启动服务
 
 `$ systemctl start nginx`
+
+在网页输入ip地址，回车：查看nginx是否启动成功
+
+如果出现：Welcome to nginx!
+
+证明启动成功！可以进行部署网站的操作
 
 停止服务
 
