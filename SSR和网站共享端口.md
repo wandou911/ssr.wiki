@@ -27,9 +27,10 @@ rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0
 
 证明启动成功！可以进行部署网站的操作
 
-停止服务
+停止nginx服务
 
 `$ systemctl restart nginx`
+
 如果出现：500 Internal Privoxy Error
 
 ```
@@ -49,7 +50,9 @@ If you are the proxy administrator, please put the required file(s)in the (confd
 
 `systemctl stop firewalld.service`
 
+查看防火墙状态：
 
+`systemctl status firewalld.service`
 
 
 
@@ -332,6 +335,5 @@ python server.py
 ##### 5 [CentOS7下nginx安装使用Let’s Encrypt证书的完整过程](https://ruby-china.org/topics/31942)
 
 ##### 6 [ShadowsocksR服务端伪装成 正常网站流量，以更好的欺骗流量匹配](https://doubibackup.com/hi10k-7p-5.html)
-
 
 
