@@ -17,7 +17,7 @@ rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0
 `$ sudo systemctl enable nginx`
 
 
-启动服务
+启动nginx服务
 
 `$ systemctl start nginx`
 
@@ -30,6 +30,26 @@ rpm -ivh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0
 停止服务
 
 `$ systemctl restart nginx`
+如果出现：500 Internal Privoxy Error
+
+```
+500 Internal Privoxy Error
+Privoxy encountered an error while processing your request:
+
+Could not load template file no-server-data or one of its included components.
+
+Please contact your proxy administrator.
+
+If you are the proxy administrator, please put the required file(s)in the (confdir)/templates directory.  The location of the (confdir) directory is specified in the main Privoxy config file.  (It's typically the Privoxy install directory).
+```
+
+则需要关闭防火墙：
+
+关闭防火墙：
+
+`systemctl stop firewalld.service`
+
+
 
 
 
@@ -312,7 +332,6 @@ python server.py
 ##### 5 [CentOS7下nginx安装使用Let’s Encrypt证书的完整过程](https://ruby-china.org/topics/31942)
 
 ##### 6 [ShadowsocksR服务端伪装成 正常网站流量，以更好的欺骗流量匹配](https://doubibackup.com/hi10k-7p-5.html)
-
 
 
 
