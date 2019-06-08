@@ -311,41 +311,8 @@ python server.py
 
 ##### 5 [CentOS7下nginx安装使用Let’s Encrypt证书的完整过程](https://ruby-china.org/topics/31942)
 
-
-echo "https://cloud02.xiaokeli.info:2333 {
- root /usr/local/caddy/www/ssr
- timeouts none
- tls wandou911@gmail.com
- gzip
-}" > /usr/local/caddy/Caddyfile
-
-echo "http://cloud02.xiaokeli.info:2333 {
- root /usr/local/caddy/www/ssr
- timeouts none
- gzip
-}" > /usr/local/caddy/Caddyfile
-
-
-"additional_ports" : {
-    "80": {
-        "passwd": "password",
-        "method": "aes-128-ctr",
-        "protocol": "auth_aes128_md5",
-        "protocol_param": "#",
-        "obfs": "tls1.2_ticket_auth",
-        "obfs_param": ""
-    },
-    "443": {
-        "passwd": "password", "method": "aes-128-ctr",
-        "protocol": "auth_aes128_sha1",
-        "protocol_param": "#",
-        "obfs": "tls1.2_ticket_auth",
-        "obfs_param": ""
-    }
-},
-
-"additional_ports" : {      "80": {          "passwd": "pubpassword",          "method": "aes-128-ctr",          "protocol": "auth_aes128_md5",          "protocol_param": "#",          "obfs": "tls1.2_ticket_auth_compatible",          "obfs_param": ""      },      "443": {          "passwd": "pubpassword",          "method": "aes-128-ctr",          "protocol": "auth_aes128_md5",          "protocol_param": "#",          "obfs": "tls1.2_ticket_auth_compatible",          "obfs_param": ""      }  }, 
+##### 6 [ShadowsocksR服务端伪装成 正常网站流量，以更好的欺骗流量匹配](https://doubibackup.com/hi10k-7p-5.html)
 
 
 
-"additional_ports" : {"443": {"passwd": "xiaokeli.info", "method": "aes-128-ctr", "protocol": "auth_aes128_md5", "protocol_param": "#", "obfs": "tls1.2_ticket_auth", "obfs_param": "" }  }, 
+
