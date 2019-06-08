@@ -44,15 +44,32 @@ Please contact your proxy administrator.
 If you are the proxy administrator, please put the required file(s)in the (confdir)/templates directory.  The location of the (confdir) directory is specified in the main Privoxy config file.  (It's typically the Privoxy install directory).
 ```
 
-则需要关闭防火墙：
+则需要关闭防火墙或者开启80端口：
 
-关闭防火墙：
+## 防火墙相关指令
 
-`systemctl stop firewalld.service`
+1、开启关闭防火墙
 
-查看防火墙状态：
+```
+systemctl start firewalld
+systemctl stop firewalld
+systemctl status firewalld
+```
 
-`systemctl status firewalld.service`
+2、放行端口
+
+```
+firewall-cmd --permanent --zone=public --add-port=80/tcp
+firewall-cmd --reload
+```
+
+
+这里红字部分是我们设置的端口，需要放行。如果有出现"FirewallD is not running"问题可以参考"CentOS7出现的”Failed to start firewalld.service”问题以及端口添加记录"解决，没有启动导致的。
+
+3、检查端口是否开启
+
+```
+firewall-cmd --permanent --query-port=80/tcp
 
 
 
@@ -335,5 +352,4 @@ python server.py
 ##### 5 [CentOS7下nginx安装使用Let’s Encrypt证书的完整过程](https://ruby-china.org/topics/31942)
 
 ##### 6 [ShadowsocksR服务端伪装成 正常网站流量，以更好的欺骗流量匹配](https://doubibackup.com/hi10k-7p-5.html)
-
 
