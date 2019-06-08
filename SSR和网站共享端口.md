@@ -71,6 +71,7 @@ firewall-cmd --reload
 ```
 firewall-cmd --permanent --query-port=80/tcp
 
+```
 
 
 ## 部署网站
