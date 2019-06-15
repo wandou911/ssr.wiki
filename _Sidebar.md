@@ -3,5 +3,5 @@
 ## SSR搭建
 
 [SSR一键安装](https://github.com/wandou911/ssr/wiki/SSR一键安装)
-
+[v2ray一键安装](https://github.com/wandou911/ssr/blob/master/v2ray.md)
 ## 问答
