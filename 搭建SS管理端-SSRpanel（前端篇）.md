@@ -395,6 +395,13 @@ systemctl enable shadowsocksr
 
 ```
 
+##### 配置LNMP 添加域名解析 访问PHPAdmin
+
+DNS解析 添加A记录 主机：phpadmin 记录值:ip地址
+
+以后就可以通过phpadmin.domain.com 访问phpadmin
+
+
 如需要实现FQ的功能，则需要搭建SS后端，在下一篇文章中将会有介绍：[centos下搭建SS管理端-SSRpanel（后端篇）](https://github.com/wandou911/ssr/wiki/搭建SS管理端-SSRpanel（后端篇）)
 
 
