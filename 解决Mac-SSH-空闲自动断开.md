@@ -4,13 +4,18 @@
 
 1)在服务器中的/etc/ssh/sshd_config中去掉原有注释并改成这样: 
 
+```
 ClientAliveInterval 60
 ClientAliveCountMax 3
+```
 ClientAliveInterval 60表示每分钟发送一次, 然后客户端响应, 从而保持长连接. ClientAliveCountMax表示服务器发出请求后客户端没有响应的次数达到3次, 就自动断开。
+
 2)在客户端中的/etc/ssh/ssh_ssh_config中去掉注释并改成这样:
 
+```
 ServerAliveInterval 60
 ServerAliveCountMax 2
+```
 对应的意义与上面类似。
 
 
