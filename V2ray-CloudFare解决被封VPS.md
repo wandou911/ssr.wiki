@@ -15,14 +15,19 @@
 ![](https://eveaz.com/wp-content/uploads/2019060402.jpg)
 
 3、准备工作
+
 3.1、注册域名或使用现有域名；
+
 3.1.1、本博客使用的域名是在NameSilo注册的，输入本站域名“eveaz.com”可以直减1美刀；阿里云、其它渠道或者免费域名请自行搜索。
 
 3.2、vps安装Cenots7系统（建议重装至全新，以免出现错误）；
+
 3.2.1、博主使用的是[”BandwagonHOST(搬瓦工)“](https://bandwagonhost.com/aff.php?aff=19935)的vps，6.25%优惠码 BWH26FXH3HIQ 。目前最具有性价比的vps是（CN2 GT线路洛杉矶机房，1核1G，20G SSD，流量1T/月）；
 
 3.3、确保SSH连接vps成功；
+
 3.3.1、Xshell隧道代理SSH，参考[《搬瓦工vps的IP被封(2) Xshell如何设置代理SSH》）](https://eveaz.com/1077.html)；
+
 3.3.2、vps控制面板后台SSH（不建议，例如搬瓦工KiviVM面板下Basic shell下运行文中所用v2ray脚本报错；Interactive Shell不支持中文）；
 
 3.4、注册Cloudflare账号；
@@ -32,7 +37,9 @@
 3.6、以上如果需要代购，联系邮箱cocofive#foxmail.com。
 
 4、具体实施步骤如下
+
 4.1、在Cloudflare添加域名，并确保域名能在Cloudflare正常使用；
+
 4.1.1、登陆到Cloudflare，进入域名管理页面，点击“Add a Site”按钮；
 ![](http://ww3.sinaimg.cn/large/006tNc79ly1g46hxgad9bj30jg07yjrs.jpg)
 
@@ -67,7 +74,9 @@
 ![](http://ww3.sinaimg.cn/large/006tNc79ly1g46hz4f1xtj30jg04u3yv.jpg)
 
 4.2、域名DNS服务器修改；
+
 4.2.1、新标签页打开已经注册的域名解析管理后台，修改DNS服务器为Cloudflare的DNS服务器（Cloudflare的DNS服务器信息参考4.2.2中截图，请根据4.1.8操作后获取的DNS信息修改，也就是那个提醒过不要关闭的网页）；这里不做演示，根据注册商后台自行修改；
+
 4.2.2、修改完毕之后，回到4.1.8步骤未关闭的Cloudflare网页，点击 “Continue”，进入到Cloudflare域名管理页面；
 ![](http://ww4.sinaimg.cn/large/006tNc79ly1g46hzcie6hj30jg0cbjsc.jpg)
 
@@ -91,11 +100,11 @@
 
 防火墙相关指令
 
-1、开启关闭防火墙 查看防火墙状态
+1、开启关闭防火墙 
 ```
-systemctl start firewalld
-systemctl stop firewalld
-systemctl status firewalld
+systemctl status firewalld  #查看防火墙状态
+systemctl start firewalld   #开启防火墙
+systemctl stop firewalld    #关闭防火墙
 ```
 2、放行端口
 ```
