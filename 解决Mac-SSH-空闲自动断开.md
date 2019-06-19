@@ -27,3 +27,7 @@ ServerAliveCountMax 2
 
 第三种方法，使用mosh工具， 参考http://mosh.mit.edu/ 。
 
+
+参考链接：
+
+[解决mac下ssh空闲一段时间自动断开的问题](https://blog.csdn.net/moxiaomomo/article/details/52982047)
