@@ -100,7 +100,7 @@ sprov-ui
 
 ### 安装谷歌bbr
 
-参考这篇文章：谷歌bbr – tcp加速工具
+参考这篇文章：[谷歌bbr – tcp加速工具](https://blog.sprov.xyz/2019/02/04/bbr-tcp-faster/)
 
 ## 二、sprov-ui 使用
 
