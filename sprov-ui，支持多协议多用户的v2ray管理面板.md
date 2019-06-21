@@ -60,27 +60,21 @@ Debian 9
 
 >请务必使用 root 用户运行脚本，否则会出问题：sudo su root，或者在命令前加上 sudo
 
+
 ```
 wget -O /usr/bin/sprov-ui -N --no-check-certificate https://blog.sprov.xyz/sprov-ui.sh && chmod +x /usr/bin/sprov-ui && sprov-ui
 ```
 
+
 ```
-wget -O /usr/bin/sprov-ui -N --no-check-certificate https://github.com/sprov065/sprov-ui/raw/master/sprov-ui.sh && chmod +x /usr/bin/sprov-ui && sprov-ui
+wget -O /usr/bin/sprov-ui -N --no-check-certificate https://github.com/yuyeah/sprov-ui/raw/master/sprov-ui.sh && chmod +x /usr/bin/sprov-ui && sprov-ui
+
 ```
 
 ```
 yum install wget -y
 apt-get install wget -y
-wget -O sprov-ui https://blog.sprov.xyz/sprov-ui.sh
-chmod +x sprov-ui
-mv sprov-ui /usr/bin/ -f
-sprov-ui
-```
-
-```
-yum install wget -y
-apt-get install wget -y
-wget -O sprov-ui https://github.com/sprov065/sprov-ui/raw/master/sprov-ui.sh
+wget -O sprov-ui https://github.com/yuyeah/sprov-ui/raw/master/sprov-ui.sh
 chmod +x sprov-ui
 mv sprov-ui /usr/bin/ -f
 sprov-ui
