@@ -401,6 +401,37 @@ DNS解析 添加A记录 主机：phpadmin 记录值:ip地址
 
 以后就可以通过phpadmin.domain.com 访问phpadmin
 
+#### nginx关闭默认站点/空主机头（禁止IP直接访问、防止域名恶意解析
+
+默认情况下，只要将域名解析到vps的IP上，访问该域名就会访问到lnmp默认虚拟主机的默认页面。为了防止别人恶意将域名解析到自己的IP上，可以通过以下方法进行，修改/usr/local/nginx/conf/nginx.conf ，将里面的默认的虚拟主机server{}段修改为如下即可：
+```
+    server {
+    listen 80 default_server;
+    server_name _;
+    return 500;
+    }
+```
+
+当然也可以将`return 500;`替换为`rewrite ^(.*) https://www.vpser.net permanent;`   将流量导入到你指定的网站上。也可以改成return 444; 这样所有的访问都被直接丢弃。
+
+最后记住，`/usr/local/nginx/sbin/nginx -s reload`
+
+
+使用空主机头后，原默认虚拟主机下的文件，如PHPmyadmin将无法访问，需要你加个二级域名指向phpmyadmin目录就行了。
+
+对于开启了https的用户，未添加https站点的域名，也可以https访问，只是会访问默认的https网站并提示不安全、域名证书不匹配。
+开启SSL后https的空主机头的设置
+```
+    server {
+    listen 443 default_server;
+    server_name _;
+    ssl on;
+    ssl_certificate 随便设置一个ssl证书;
+    ssl_certificate_key 随便设置一个ssl证书的key;
+    return 500;
+    }
+```
+
 
 如需要实现FQ的功能，则需要搭建SS后端，在下一篇文章中将会有介绍：[centos下搭建SS管理端-SSRpanel（后端篇）](https://github.com/wandou911/ssr/wiki/搭建SS管理端-SSRpanel（后端篇）)
 
@@ -414,3 +445,5 @@ DNS解析 添加A记录 主机：phpadmin 记录值:ip地址
 ##### 参考链接4: [ssrpanel：搭建shadowsocksr流量监控和用户管理面板](https://www.wenjinyu.me/zh/ssrpanel-shadowsocksr-ssr-users-management-monitoring/)
 
 ##### 参考链接5: [使用 Let's Encrypt 为网站制作ssl加密，启用https协议](https://www.wenjinyu.me/zh/letsencrypt-ssl-https-site/)
+
+#### 参考链接6: [nginx关闭默认站点/空主机头](https://bbs.vpser.net/thread-1794-1-1.html)
