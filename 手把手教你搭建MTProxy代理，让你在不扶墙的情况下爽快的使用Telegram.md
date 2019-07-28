@@ -90,3 +90,7 @@ tg://proxy?server=SERVER_NAME&port=PORT&secret=SECRET
 哪天心情好了可能会写一个自动脚本，今天就先这样，下面是我的联系方式，如果在使用过程中出现了什么问题，可以随时联系我
 
 一键脚本已经写好，网址为：https://www.linuxstudy.cn/archives/54.html，请尽情享受吧。
+
+#### 参考链接:
+
+[手把手教你搭建MTProxy代理，让你在不扶墙的情况下爽快的使用Telegram](https://www.linuxstudy.cn/archives/47.html)
