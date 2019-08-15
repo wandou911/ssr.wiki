@@ -42,7 +42,7 @@
 
 ![image.png](https://www.xiaoweigod.com/ueditor/php/upload/image/20171106/1509943662814585.png)
 
-如图我使用ss.xiaoweigod.com作为域名。如果没有域名那么直接填写IP地址就行了，将网站路径设置为/www/example.com
+如图我使用example.com作为域名。如果没有域名那么直接填写IP地址就行了，将网站路径设置为/www/example.com
 
 
 
@@ -146,4 +146,6 @@ wordpress的安装教程到此结束
 
 #### 参考链接:
 
-[网站运行环境LNMP安装+wordpress安装+https访问](https://www.vpser.net/build/lnmp-wordpress-howto-3.html)
+1 [网站运行环境LNMP安装+wordpress安装+https访问](https://www.vpser.net/build/lnmp-wordpress-howto-3.html)
+
+2 [安装WordPress](https://codex.wordpress.org/zh-cn:安装WordPress)
