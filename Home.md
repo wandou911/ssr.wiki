@@ -2,6 +2,8 @@
 
 https://www.xiaokeli.me/register?aff=88
 
+备用地址：[https://ssrcloud.xyz/register?aff=88](https://ssrcloud.xyz/register?aff=88)
+
 ### 翻墙后推荐网站：
 
 google.com(谷歌；搜索类） youtube.com(油管；视频类）  
@@ -25,6 +27,8 @@ VPS推荐：
 ### ===免费SS/SSR节点列表===（不定期更新账号ip或端口或密码）
 
 https://www.xiaokeli.me/register?aff=88
+
+备用地址：[https://ssrcloud.xyz/register?aff=88](https://ssrcloud.xyz/register?aff=88)
 
 免费账号用的人多，所以有速度限制，如果想高速翻墙上网、学习翻墙技能，可以自己搭建服务器。[自建ss/ssr服务器教程](https://gitlab.com/Alvin9999/free/wikis/%E8%87%AA%E5%BB%BAss%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%95%99%E7%A8%8B) 
 
