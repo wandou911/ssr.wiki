@@ -185,6 +185,21 @@ ss.xiaoweigod.com www.ss.xiaoweigod.com
 
 ```
 
+###### 证书到期后更新证书
+
+证书有效期为90天 到期前可以更新证书
+
+```
+# 停止 nginx，释放端口
+systemctl stop nginx
+
+# 更新证书
+certbot renew
+
+# 启动 nginx
+systemctl start nginx
+```
+
 ###### 使用证书
 
 nginx的配置文件 /etc/nginx/conf.d ，只要往里面添加一个433端口的server即可：
@@ -353,4 +368,3 @@ python server.py
 ##### 5 [CentOS7下nginx安装使用Let’s Encrypt证书的完整过程](https://ruby-china.org/topics/31942)
 
 ##### 6 [ShadowsocksR服务端伪装成 正常网站流量，以更好的欺骗流量匹配](https://doubibackup.com/hi10k-7p-5.html)
-
