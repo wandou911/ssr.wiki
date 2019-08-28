@@ -419,6 +419,47 @@ DNS解析 添加A记录 主机：phpadmin 记录值:ip地址
 
 使用空主机头后，原默认虚拟主机下的文件，如PHPmyadmin将无法访问，需要你加个二级域名指向phpmyadmin目录就行了。
 
+lnmp.domain.conf
+```
+server
+    {
+        listen 80;
+        #listen [::]:80;
+        server_name lnmp.ssrcloud.info;
+        index index.html index.htm index.php default.html default.htm default.php;
+        root  /home/wwwroot/default;
+
+        include other.conf;
+        #error_page   404   /404.html;
+
+        # Deny access to PHP files in specific directory
+        #location ~ /(wp-content|uploads|wp-includes|images)/.*\.php$ { deny all; }
+
+        include enable-php.conf;
+
+        location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$
+        {
+            expires      30d;
+        }
+
+        location ~ .*\.(js|css)?$
+        {
+            expires      12h;
+        }
+
+        location ~ /.well-known {
+            allow all;
+        }
+
+        location ~ /\.
+        {
+            deny all;
+        }
+
+        access_log off;
+    }
+```
+
 对于开启了https的用户，未添加https站点的域名，也可以https访问，只是会访问默认的https网站并提示不安全、域名证书不匹配。
 开启SSL后https的空主机头的设置
 ```
