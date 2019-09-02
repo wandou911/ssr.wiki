@@ -144,7 +144,7 @@ wordpress后台界面如下图：
 
 wordpress的安装教程到此结束
 
-## [WordPress站点添加GO跳转](https://blog.quietguoguo.com/1693.html)
+#### [WordPress站点添加GO跳转](https://blog.quietguoguo.com/1693.html)
 
 
 
