@@ -185,6 +185,16 @@ ss.xiaoweigod.com www.ss.xiaoweigod.com
 
 ```
 
+如果报错：
+
+```
+Problem binding to port 80: Could not bind to IPv4 or IPv6.
+```
+
+则原因是 nginx 占用了80端口，输入 service nginx stop。然后再次执行证书安装命令，即可顺利安装。
+
+安装完毕后，输入 service nginx start，重启 nginx 服务。
+
 ###### 证书到期后更新证书
 
 证书有效期为90天 到期前可以更新证书
