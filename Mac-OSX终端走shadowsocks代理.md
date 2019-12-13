@@ -6,6 +6,7 @@ shadowsocks设置为：
 以zsh作为说明
 
 `➜  ~ vim ~/.zshrc  `
+
 添加如下代理配置:
 
 ```
@@ -16,10 +17,11 @@ alias unproxy='unset all_proxy'
 :wq保存退出
 
 `➜  ~ source ~/.zshrc`
+
 使用proxy前先查看下当前的ip地址：
 
 ```
-`➜  ~ curl ip.cn`
+ ➜  ~ curl ip.cn
 
 当前 IP：112.64.xxx.xx 来自：上海市 联通
 
@@ -34,8 +36,11 @@ IP	: 140.206.97.42
 数据二	: 上海市 | 联通
 
 URL	: http://www.cip.cc/140.206.97.42
+```
+
 执行:
 
+```
 ➜  ~ proxy
 ➜  ~ curl ip.cn
 当前 IP：47.89.xx.xxx 来自：香港特别行政区 阿里云
@@ -52,9 +57,11 @@ IP	: 45.78.47.19
 
 URL	: http://www.cip.cc/45.78.47.19
 ```
+
 没问题，终端走了代理，brew update顺畅了- -
 
 如果不需要走代理，执行：
+
 ```
 ➜  ~ unproxy   
 ➜  ~ curl ip.cn
