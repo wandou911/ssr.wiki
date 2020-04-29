@@ -204,6 +204,7 @@ Problem binding to port 80: Could not bind to IPv4 or IPv6.
 1 创建shell脚本
 
 ```
+#!/bin/bash
 # 停止 nginx，释放端口
 nginx -s quit
 
