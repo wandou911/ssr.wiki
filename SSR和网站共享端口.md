@@ -199,9 +199,41 @@ Problem binding to port 80: Could not bind to IPv4 or IPv6.
 
 证书有效期为90天 到期前可以更新证书
 
+方法一
+
+1 创建shell脚本
+
 ```
 # 停止 nginx，释放端口
-systemctl stop nginx
+nginx -s quit
+
+# 更新证书
+certbot renew
+
+# 启动 nginx
+nginx
+```
+
+2 创建定时任务
+
+`crontab -e`
+
+3 添加定时任务
+
+```
+30 6 */60 * * sh  /root/certbot/certbot.sh
+```
+
+每60天更新一次证书
+
+4 查看定时任务
+
+`crontab -l`
+
+方法二
+```
+# 停止 nginx，释放端口
+systemctl stop nginx.service
 
 # 更新证书
 certbot renew
