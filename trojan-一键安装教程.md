@@ -153,7 +153,7 @@ firewall-cmd --reload
 
 ### 运行trojan客户端
 
-首先 下载trojan客户端，解压压缩包，进入trojan文件夹。用记事本打开 config.json 文件，做如下修改：
+首先 [下载trojan客户端](https://tlanyan.me/trojan-clients-download/)，解压压缩包，进入trojan文件夹。用记事本打开 config.json 文件，做如下修改：
 
 trojan客户端配置文件
 
@@ -212,7 +212,7 @@ windows系统设置全局代理
 
 v2rayN添加socks服务器
 
-[v2rayN添加socks服务器](https://tlanyan.me/trojan-tutorial/v2rayn%e6%b7%bb%e5%8a%a0socks%e6%9c%8d%e5%8a%a1%e5%99%a8/)
+![v2rayN添加socks服务器](https://tlanyan.me/trojan-tutorial/v2rayn%e6%b7%bb%e5%8a%a0socks%e6%9c%8d%e5%8a%a1%e5%99%a8/)
 
 2. 在弹出来的配置界面分别填入 127.0.0.1 和设置的端口，别名随便填一个，比如 trojan，然后点击保存：
 
@@ -241,4 +241,6 @@ v2rayN切换代理模式
 
 2. [Trojan-GFW](https://github.com/trojan-gfw)
 
-2. [网络上的HTTPS加密](https://transparencyreport.google.com/https/overview)
+3. [网络上的HTTPS加密](https://transparencyreport.google.com/https/overview)
+
+4. [trojan安装](https://tlanyan.me/trojan-tutorial/)
