@@ -2,6 +2,7 @@
 trojan简介  
 
 trojan安装
+
     准备事项  
     安装trojan服务端
     trojan服务端注意事项
@@ -16,14 +17,15 @@ trojan windows客户端使用教程
 
 ## trojan简介
 
-trojan是近两年兴起的网络工具，项目官网是 https://github.com/trojan-gfw，文档官网是https://trojan-gfw.github.io/trojan。与强调加密和混淆的SS/SSR等工具不同，trojan将通信流量伪装成互联网上最常见的https流量，从而有效防止流量被检测和干扰。在敏感时期，基本上只有trojan和 v2ray伪装 能提供稳如狗的体验。
+trojan是近两年兴起的网络工具，项目官网是 [https://github.com/trojan-gfw](https://github.com/trojan-gfw)，文档官网是[https://trojan-gfw.github.io/trojan](https://trojan-gfw.github.io/trojan)。与强调加密和混淆的SS/SSR等工具不同，trojan将通信流量伪装成互联网上最常见的https流量，从而有效防止流量被检测和干扰。在敏感时期，基本上只有trojan和 v2ray伪装 能提供稳如狗的体验。
 
 与v2ray相比，trojan有如下特点：
 
-v2ray是一个网络框架，功能齐全；trojan只是一个绕过防火墙的工具，功能简单；
-v2ray和trojan都能实现https流量伪装；
-v2ray内核用go语言开发，trojan是c++实现，理论上trojan比v2ray性能更好；
-v2ray名气大，使用的人多，客户端很好用；trojan关注和使用的人少，客户端简陋。
+* v2ray是一个网络框架，功能齐全；trojan只是一个绕过防火墙的工具，功能简单；
+* v2ray和trojan都能实现https流量伪装；
+* v2ray内核用go语言开发，trojan是c++实现，理论上trojan比v2ray性能更好；
+* v2ray名气大，使用的人多，客户端很好用；trojan关注和使用的人少，客户端简陋。
+
 本教程先介绍trojan服务端的安装部署，然后以windows系统为例讲解客户端使用。下载客户端请访问：trojan客户端下载。
 
 ## 安装trojan
@@ -117,6 +119,7 @@ v2ray名气大，使用的人多，客户端很好用；trojan关注和使用的
 * 开启了selinux： setenforce 0关闭再启动 trojan。
 
 软件运行没问题的话，最后一步是防火墙放行端口（如果开了防火墙的话）：
+
 ```
 firewall-cmd --permanent --add-service=https # 端口是443
 firewall-cmd --permanent --add-port=端口号/tcp # 其他端口号
@@ -153,6 +156,7 @@ firewall-cmd --reload
 首先 下载trojan客户端，解压压缩包，进入trojan文件夹。用记事本打开 config.json 文件，做如下修改：
 
 trojan客户端配置文件
+
 ![trojan客户端配置文件](https://tlanyan.me/trojan-tutorial/trojan%e5%ae%a2%e6%88%b7%e7%ab%af%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6-2/)
 
 remote_addr可以设置成vps的ip，这时verify和verify_hostname需要设置成false
@@ -160,30 +164,40 @@ remote_addr可以设置成vps的ip，这时verify和verify_hostname需要设置�
 改好后保存并关闭文件，双击文件夹内的 trojan.exe 文件，trojan程序运行，出现如下黑窗口：
 
 trojan运行窗口
+
 ![trojan运行窗口](https://tlanyan.me/trojan-tutorial/trojan%e8%bf%90%e8%a1%8c%e7%aa%97%e5%8f%a3/)
 
 如果无法运行，先双击“VC_redist.x86.exe”安装依赖，然后再运行。
 
-与SS/SSR/v2ray等客户端不同，trojan运行出现上述界面后，浏览器无法直接上外网，需要进行额外的设置。本文介绍两种方式：1. 设置系统代理；2. 借助v2rayN。
+与SS/SSR/v2ray等客户端不同，trojan运行出现上述界面后，浏览器无法直接上外网，需要进行额外的设置。
+
+本文介绍两种方式：
+
+1. 设置系统代理；
+
+2. 借助v2rayN。
 
 ### 设置系统代理上网
 
 1. 打开windows设置 -> 网络和Internet -> 代理，出现如下界面：
 
 windows系统代理设置
+
 ![windows系统代理设置](https://tlanyan.me/trojan-tutorial/windows%e7%b3%bb%e7%bb%9f%e4%bb%a3%e7%90%86%e8%ae%be%e7%bd%ae/)
 
-2. 设置pac方式上网（推荐！）：关闭“自动检测设置”，打开“使用设置脚本”，在脚本地址一栏填入“https://tlanyan.me/trojan-pac.php?p=端口号”（端口号改成电脑上trojan配置文件中的local_port，例如1080），然后点击”保存”：
+2. 设置pac方式上网（推荐！）：关闭“自动检测设置”，打开“使用设置脚本”，在脚本地址一栏填入`https://tlanyan.me/trojan-pac.php?p=端口号`（端口号改成电脑上trojan配置文件中的local_port，例如1080），然后点击”保存”：
 
 ![windows设置pac](https://tlanyan.me/trojan-tutorial/windows%e8%ae%be%e7%bd%aepac/)
 
 
  
 3. 如果你需要全局代理模式，请这样设置：关闭“自动检测设置”和“使用设置脚本”，打开“使用代理服务器”，地址填入127.0.0.1，端口填入trojan配置文件中的local_port，下面一栏填入以下内容：
+
 ```
 localhost;127.*;10.*;172.16.*;172.17.*;172.18.*;172.19.*;172.20.*;172.21.*;172.22.*;172.23.*;172.24.*;172.25.*;172.26.*;172.27.*;172.28.*;172.29.*;172.30.*;172.31.*;172.32.*;192.168.*
 ```
 windows系统设置全局代理
+
 ![windows系统设置全局代理](https://tlanyan.me/trojan-tutorial/windows%e7%b3%bb%e7%bb%9f%e8%ae%be%e7%bd%ae%e5%85%a8%e5%b1%80%e4%bb%a3%e7%90%86/)
 
 然后点击保存。
@@ -197,15 +211,18 @@ windows系统设置全局代理
 1. 首先从 v2ray客户端 [下载v2rayN](https://www.hijk.pw/v2ray-windows-client-download/)，然后解压进入v2rayN-Core文件夹。双击文件夹内的 v2rayN.exe 启动，在桌面右下角找到v2rayN的图标（logo是V），双击打开配置界面，按下图添加socks5服务器：
 
 v2rayN添加socks服务器
+
 [v2rayN添加socks服务器](https://tlanyan.me/trojan-tutorial/v2rayn%e6%b7%bb%e5%8a%a0socks%e6%9c%8d%e5%8a%a1%e5%99%a8/)
 
 2. 在弹出来的配置界面分别填入 127.0.0.1 和设置的端口，别名随便填一个，比如 trojan，然后点击保存：
 
 v2rayN设置服务器信息
+
 ![v2rayN设置服务器信息](https://tlanyan.me/trojan-tutorial/v2rayn%e8%ae%be%e7%bd%ae%e6%9c%8d%e5%8a%a1%e5%99%a8%e4%bf%a1%e6%81%af/)
 3. 右下角找到v2rayN图标，点右键，在”Http代理”中选择PAC模式或者全局模式：
 
 v2rayN切换代理模式
+
 ![v2rayN切换代理模式](https://tlanyan.me/trojan-tutorial/v2rayn%e5%88%87%e6%8d%a2%e4%bb%a3%e7%90%86%e6%a8%a1%e5%bc%8f/)
 
 接下来，就可以愉快的上外网了。
