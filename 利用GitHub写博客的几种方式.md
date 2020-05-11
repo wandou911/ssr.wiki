@@ -5,9 +5,11 @@ GitHub虽然不是一个传统的博客托管站点，但已成为程序员写�
 github提供了pages功能, 分别是user pages和project pages, 区别如下:
 
 User Page	Project Page
-是否多个	一个帐号只有一个	可以有多个, 每个repo都可以有对应的Project page
-repo and branch	repo名必须为<username>.github.io, 页面在master上	repo名随意, 页面必须在分支gh-pages下
-URL	http(s)://<username>.github.io	http(s)://<username>.github.io/<projectname>
+-|-|-
+是否多个	| 一个帐号只有一个	| 可以有多个, 每个repo都可以有对应的Project page
+repo and branch	| repo名必须为<username>.github.io, 页面在master上	repo名随意, 页面必须在分支gh-pages下
+URL	| http(s)://<username>.github.io	http(s)://<username>.github.io/<projectname>
+
 举例 - 我的博客:
 
 我使用github user page搭建了一个个人博客, 地址为 http://rainzhaojy.github.io, 对应的repo为 https://github.com/rainzhaojy/rainzhaojy.github.io . NOTE: 这个博客只是一个试验品, 新的博客都会使用github issues: https://github.com/rainzhaojy/blogs/issues
@@ -20,15 +22,18 @@ W3C是一个使用github pages的一个很好的例子, w3c是github帐号名, �
 
 可以使用任意模版
 是最正统的在github上写博客的方法
+
 缺点:
 
 需要自己定义模版 (也可以找别人现成的模版)
 不能在线写博客, 需要在本地编写博客文件, 然后使用git命令提交到github
 需要理解github pages, 需要懂git命令, 有一些门槛
+
 总结:
 
 这个方式适合对博客模版有要求, 了解git和github pages的人
 因为有一点门槛, 适合爱折腾的程序员, 不适合普通人
+
 2. 直接提交静态文件到github pages (Hexo等)
 
 Github Pages其实等于jekyll engine + static web server, 方法1其实是利用jekyll搭建blog, 这两个功能都用到了.
