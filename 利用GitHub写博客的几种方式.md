@@ -4,7 +4,7 @@ GitHub虽然不是一个传统的博客托管站点，但已成为程序员写�
 
 github提供了pages功能, 分别是user pages和project pages, 区别如下:
 
-|User Page	| Project Page
+page | User Page	| Project Page
 -|-|-
 是否多个	| 一个帐号只有一个	| 可以有多个, 每个repo都可以有对应的Project page
 repo and branch	| repo名必须为<username>.github.io, 页面在master上	repo名随意, 页面必须在分支gh-pages下
