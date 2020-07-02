@@ -36,10 +36,47 @@ https://www.xiaokeli.me/register?aff=88
 
 
 
-2019年6月19日更新。免费资源有速度限制，6小时更新一次，建议每个有条件的人都学习一下自己搭建服务器，学一门技能有备无患。
+2020年7月1日更新。免费资源有速度限制，6小时更新一次，建议每个有条件的人都学习一下自己搭建服务器，学一门技能有备无患
 
-![](https://camo.githubusercontent.com/ec9cc61d51135b77af05b4d270b1a9fcf89422cc/68747470733a2f2f692e6c6f6c692e6e65742f323031392f30362f31352f3564303461343864376565383036303435342e706e67)
+#### Trojan节点
 
+地址：tg.xiaokeli.cf
+端口：443
+密码：tgv2ray
+
+#### SSR节点
+
+ssr://dnJkZTAyLnhpYW9rZWxpLmNmOjYzNTA0OmF1dGhfYWVzMTI4X21kNTphZXMtMTI4LWN0cjp0bHMxLjJfdGlja2V0X2F1dGg6ZUdsaGIydGxiR2t1YVc1bWJ3Lz9yZW1hcmtzPTViNjM1WnU5NklxQzU0SzUmcHJvdG9wYXJhbT1NVGszTkRBNmVHbGhiMnRsYkdrdWJXVSZvYmZzcGFyYW09ZG5Ka1pUQXlMbmhwWVc5clpXeHBMbWx1Wm04
+
+ssr://bG51azAyLnhpYW9rZWxpLmNmOjYzNTA0OmF1dGhfYWVzMTI4X21kNTphZXMtMTI4LWN0cjp0bHMxLjJfdGlja2V0X2F1dGg6YzNOeVkyeHZkV1F1YVc1bWJ3Lz9yZW1hcmtzPTZJdXg1WnU5TGVTOHB1YVZwaU5zYmcmcHJvdG9wYXJhbT1NVGszTkRBNmVHbGhiMnRsYkdrdWJXVSZvYmZzcGFyYW09Ykc1MWF6QXlMbmhwWVc5clpXeHBMbTFz
+
+德国节点：
+
+服务器：vrde02.xiaokeli.cf
+远程端口：63504
+密码：xiaokeli.info
+加密方法：aes-128-ctr
+路由：绕过局域网及中国大陆地址
+
+协议：auth_aes128_md5
+协议参数：8388:zVYvRS
+混淆方式：tls1.2_ticket_auth
+混淆参数：vrde02.xiaokeli.info
+本地端口：1080
+
+英国节点：
+
+服务器：lnuk02.xiaokeli.cf
+远程端口：63504
+密码：ssrcloud.info
+加密方法：aes-128-ctr
+路由：绕过局域网及中国大陆地址
+
+协议：auth_aes128_md5
+协议参数：8388:zVYvRS
+混淆方式：tls1.2_ticket_auth
+混淆参数：lnuk02.xiaokeli.ml
+本地端口：1080
 
 
 
