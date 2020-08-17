@@ -9,7 +9,8 @@ File Manager 基于GO的轻量级文件管理系统。指定的目录中提供�
 
 文章结尾处有同类型程序 h5ai 和 owncloud一些比较~
 
-同类程序比较
+同类程序比较 
+
 横向对比
 
 |比较维度	|File manager	 |H5ai	 |Owncloud|
@@ -37,6 +38,13 @@ File Manager 基于GO的轻量级文件管理系统。指定的目录中提供�
 理由	|(支持多平台使用)	|(单一平台 分享功能)	|(单一平台 直接下载)
 搭建速度	|File  manager	|Owncloud	|H5ai
 理由	|(下载后直接使用)	|(需要 lnmp)	|(需要 lnmp 和插件)
+
+
+其他
+
+seafile 好像也不错 [seafile官网](https://www.seafile.com/)
+
+[seafile](https://github.com/haiwen/seafile)
 
 #### 参考链接：
 
