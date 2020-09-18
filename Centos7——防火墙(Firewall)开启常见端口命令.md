@@ -4,6 +4,11 @@ Centos7默认安装了firewalld，如果没有安装的话，则需要YUM命令�
 
 yum install firewalld firewalld-config
 
+检查端口是否开启
+
+firewall-cmd --permanent --query-port=80/tcp
+
+
 Firewall开启常见端口命令：
 
 firewall-cmd --zone=public --add-port=80/tcp --permanent
