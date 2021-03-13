@@ -46,9 +46,13 @@ ps:如果你在安装过程中关闭了命令行窗口可以用 `tmux a -t xiaow
 # timedatectl
 ```
 
+关闭防火墙
+```
+systemctl stop firewalld
+systemctl status firewalld
+```
 
-
-
+系统更新和前期准备
 ```
 cd ~
 yum -y update
