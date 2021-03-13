@@ -60,6 +60,7 @@ systemctl status firewalld
 
 ```
 firewall-cmd --permanent --zone=public --add-port=80/tcp
+firewall-cmd --permanent --zone=public --add-port=443/tcp
 firewall-cmd --reload
 ```
 
@@ -70,7 +71,7 @@ firewall-cmd --reload
 
 ```
 firewall-cmd --permanent --query-port=80/tcp
-
+firewall-cmd --permanent --query-port=443/tcp
 ```
 
 
