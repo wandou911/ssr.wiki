@@ -201,7 +201,7 @@ Problem binding to port 80: Could not bind to IPv4 or IPv6.
 
 方法一
 
-1 创建shell脚本
+1 创建shell脚本 cert_renew.sh
 
 ```
 #!/bin/bash
