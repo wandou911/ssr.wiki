@@ -72,6 +72,7 @@ firewall-cmd --reload
 ```
 firewall-cmd --permanent --query-port=80/tcp
 firewall-cmd --permanent --query-port=443/tcp
+firewall-cmd --permanent --query-port=22345/tcp
 ```
 
 
