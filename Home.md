@@ -8,6 +8,9 @@ https://www.xiaokeli.me/register?aff=88
 
 google.com(谷歌；搜索类） youtube.com(油管；视频类）  
 
+### 下载地址
+
+[shadowsocks](https://github.com/shadowsocks)
 
 ### ===自己搭建SS/SSR或v2ray服务器教程===
 
