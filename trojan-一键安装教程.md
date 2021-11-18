@@ -51,7 +51,13 @@ trojan是近两年兴起的网络工具，项目官网是 [https://github.com/tr
 
 连到VPS后，终端输入如下命令安装trojan：
 
+`bash <(curl -sL https://s.hijk.art/trojan-go.sh)`
+
+其他一键安装命令
+
 `sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/trojan-gfw/trojan-quickstart/master/trojan-quickstart.sh)"`
+
+
 
 该命令会下载最新版的trojan并安装。安装完毕后，trojan配置文件路径是 /usr/local/etc/trojan/config.json，其初始内容为：
 ```
