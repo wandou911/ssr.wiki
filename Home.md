@@ -12,6 +12,11 @@ google.com(谷歌；搜索类） youtube.com(油管；视频类）
 
 [shadowsocks](https://github.com/shadowsocks)
 
+### ===自己搭建V2board机场教程 支持ssr v2ray trojan===
+
+[V2board-面板一键安装 ](https://github.com/wandou911/ssr/wiki/V2board-面板一键安装) 
+
+
 ### ===自己搭建SS/SSR或v2ray服务器教程===
 
 [自建ss/ssr服务器教程](https://github.com/wandou911/ssr/wiki/自建ss服务器教程) （很详细，适合新手）
@@ -116,4 +121,4 @@ MAC SSR客户端 [下载地址](https://github.com/shadowsocksr-backup/Shadowsoc
 
 ***
 
-有问题可以发邮件至海外邮箱wandou911@gmail.com
+有问题可以发邮件至海外邮箱ebvtechinc@gmail.com
