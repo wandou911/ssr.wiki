@@ -4,7 +4,18 @@ XrayR一键安装
 
 `wget -N https://raw.githubusercontent.com/XrayR-project/XrayR-release/master/install.sh && bash install.sh`
 
+* XrayR安装完成后 输入 xrayr 启动管理界面 
+* 选择[11]安装bbr 
+* bbr安装完成 选择7启动BBRPlus加速
+
 配置文件路径：/etc/XrayR/config.yml
+
+> xrayr 启动报错
+> 1 panel start failed users is null
+可以尝试降级到 0.8.9 或者0.9.0
+
+`xrayr update 0.8.9`
+
 
 ### 2、权限组——订阅管理——节点管理的逻辑关系
 
