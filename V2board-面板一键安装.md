@@ -1,10 +1,12 @@
-## 1、购买服务器 
+### 1、购买服务器 vultr 消费100$ 送300$ [https://www.vultr.com/?ref=9794786-9J](https://www.vultr.com/?ref=9794786-9J)
 
-## 2、解析域名并放行端口，Cloudflare官网：[点击进入](https://dash.cloudflare.com/login)
+### 2、解析域名并放行端口，Cloudflare官网：[点击进入](https://dash.cloudflare.com/login)
 
 `firewall-cmd --zone=public --add-port=端口号/tcp --permanent`
 
-## 3、安装宝塔面板国际版，官网地址：【[点击进入](https://www.aapanel.com/new/index.html)】本次搭建用的是CentOS系统
+### 3、安装宝塔面板国际版，官网地址：【[点击进入](https://www.aapanel.com/new/index.html)】
+
+本次搭建用的是CentOS系统
 
 `yum install -y wget && wget -O install.sh http://www.aapanel.com/script/install_6.0_en.sh && bash install.sh aapanel`
 
@@ -31,7 +33,7 @@ aaPanel 面板 > App Store > 找到PHP 7.4点击Setting > Disabled functions 将
 
 aaPanel 面板 > Website > Add site
 
-## 4、安装V2Board
+### 4、安装V2Board
 
 * aaPanel 面板 > Website > 点击网站根目录——把根目录下的四个文件删除
 
@@ -45,7 +47,7 @@ aaPanel 面板 > Website > Add site
 
 `sh init.sh`
 
-## 5、配置站点目录、伪静态和SSL证书
+### 5、配置站点目录、伪静态和SSL证书
 
 添加完成后编辑添加的站点 > Site directory > Running directory 选择 /public 保存。
 
@@ -67,7 +69,7 @@ location ~ .*\.(js|css)?$
 
  aaPanel 面板 > Website > 点击Conf > 点击SSL
 
-## 5、配置定时任务
+### 5、配置定时任务
 
 * aaPanel 面板 > Cron
 
@@ -81,7 +83,7 @@ location ~ .*\.(js|css)?$
 
 * 根据上述信息添加每1分钟执行一次的定时任务。
 
-## 6、启动队列服务
+### 6、启动队列服务
 
 * aaPanel 面板 > App Store > Tools
 
@@ -96,6 +98,6 @@ location ~ .*\.(js|css)?$
 * 填写后点击Confirm添加即可运行。
 
 
-## 参考链接:
+### 参考链接:
 
 1 [最新V2Board 面板搭建机场教程](https://naiyous.com/2574.html)
