@@ -9,6 +9,6 @@
 
 打开Telegram——搜索：@BotFather——点击开始——输入/newbot——给机器人起一个名字——给机器人设定一个用户名（后缀加上_bot，如：Mtelegram_bot）——复制机器人API——回到V2board面板——点击系统设置——点击Telegram——把API粘贴到机器人Token
 
-参考链接
+### 参考链接
 
 [机场搭建 V2board邮箱验证&telegram设置](https://naiyous.com/2607.html)
