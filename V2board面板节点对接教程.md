@@ -37,7 +37,26 @@ CLOUDFLARE_API_KEY=b9841238feb177a84330febba8a83208921177bffe733
 ### 4、节点配置，参考XrayR详细教程：【[点击进入](https://xrayr-project.github.io/XrayR-doc/dui-jie-v2board/v2board.html)】
 
 放行端口
+
 `ufw allow 需要放行的端口`
+
+* v2board面板->节点管理->添加shadowsocks节点
+输入节点名称,节点地址(域名),连接端口 点击提交
+* v2board面板->节点管理->添加vmess节点
+* v2board面板->节点管理->添加trojan节点
+
+对接vmess+ws+tls
+
+v2board需要在传输协议配置中增加以下内容，配置ws的路径和tls的域名：
+```
+{
+  "path": "/name",
+  "headers": {
+    "Host": "www.bing.com"
+  }
+}
+```
+其中"name"换成任意字符串，可用于nginx等反代分流，"Host"后面的域名更改为自己的伪装域名。
 
 ### 参考链接
 
