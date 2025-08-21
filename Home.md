@@ -14,7 +14,8 @@ google.com(谷歌；搜索类） youtube.com(油管；视频类）
 
 ### ===自己搭建V2board机场教程 支持ssr v2ray trojan===
 
-[V2board-面板一键安装 ](https://github.com/wandou911/ssr/wiki/V2board-面板一键安装) 
+[V2board-面板一键安装 ](https://github.com/wandou911/ssr/wiki/V2board-面板一键安装)
+[V2board面板节点对接教程](https://github.com/wandou911/ssr/wiki/V2board面板节点对接教程) 
 
 
 ### ===自己搭建SS/SSR或v2ray服务器教程===
