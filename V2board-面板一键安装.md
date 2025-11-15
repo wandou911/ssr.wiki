@@ -53,7 +53,8 @@ aaPanel 面板 > Website > Add site
 
 添加完成后编辑添加的站点 > URL rewrite 填入伪静态信息。
 
-`location /downloads {
+```
+location /downloads {
 }
 location / {
     try_files $uri $uri/ /index.php$is_args$query_string;
@@ -63,7 +64,8 @@ location ~ .*\.(js|css)?$
     expires      1h;
     error_log off;
     access_log /dev/null;
-}`
+}
+```
 
 * 申请安全证书
 
