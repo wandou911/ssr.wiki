@@ -1,4 +1,4 @@
-### 1、购买服务器 vultr 消费100$ 送300$ [https://www.vultr.com/?ref=9794786-9J](https://www.vultr.com/?ref=9794786-9J)
+``### 1、购买服务器 vultr 消费100$ 送300$ [https://www.vultr.com/?ref=9794786-9J](https://www.vultr.com/?ref=9794786-9J)
 
 ### 2、解析域名并放行端口，Cloudflare官网：[点击进入](https://dash.cloudflare.com/login)
 
@@ -52,6 +52,7 @@ aaPanel 面板 > Website > Add site
 添加完成后编辑添加的站点 > Site directory > Running directory 选择 /public 保存。
 
 添加完成后编辑添加的站点 > URL rewrite 填入伪静态信息。
+
 
 ```
 location /downloads {
