@@ -53,7 +53,6 @@ aaPanel 面板 > Website > Add site
 
 添加完成后编辑添加的站点 > URL rewrite 填入伪静态信息。
 
-
 ```
 location /downloads {
 }
