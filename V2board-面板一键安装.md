@@ -10,7 +10,7 @@
 
 `yum install -y wget && wget -O install.sh http://www.aapanel.com/script/install_6.0_en.sh && bash install.sh aapanel`
 
-* 所需安装的插件
+ #### 3.1 所需安装的插件
 
  Nginx 1.17
 
@@ -21,26 +21,60 @@
  Supervisor
 
 
-* 面板设置：
+#### 3.2 面板设置
 
 安装Redis、fileinfo
 
 [ aaPanel](https://) 面板 > App Store > 找到PHP 7.4点击Setting > Install extentions > redis,fileinfo 进行安装。
-* 解除被禁止的函数
+#### 3.3 解除被禁止的函数
 
 aaPanel 面板 > App Store > 找到PHP 7.4点击Setting > Disabled functions 将 putenv proc_open pcntl_alarm pcntl_signal 从列表中删除。
-* 添加站点
+
+#### 3.4 添加站点
 
 aaPanel 面板 > Website > Add site
 
 ### 4、安装V2Board
 
+
+
+方法一:命令行
+
+通过SSH登录到服务器后访问站点路径如：/www/wwwroot/你的站点域名。
+
+以下命令都需要在站点目录进行执行。
+
+```
+# 删除目录下文件
+chattr -i .user.ini
+rm -rf .htaccess 404.html index.html .user.ini
+```
+
+执行命令从 Github 克隆到当前目录。
+
+```
+bash
+git clone https://github.com/v2board/v2board.git ./
+```
+
+执行命令安装依赖包以及V2board
+
+```
+sh init.sh
+```
+
+方法二:
+
 * aaPanel 面板 > Website > 点击网站根目录——把根目录下的四个文件删除
 
 四个文件：.htaccess、404.html、index.html、.user.ini（这一个要多删除一次）
+
 * 下载v2board项目文件
 
 点击Website——点击网站根目录——点击Remote download——打开【[项目下载地址](https://github.com/v2board/v2board/releases?page=1)】——找到1.73版——右键复制链接地址——把它粘贴到URL address——点击Confirm——下载完成后——点击解压——然后全选——剪切——粘贴到根目录
+
+
+
 * 安装V2board
  
 进入网站根目录，然后执行命令安装依赖包以及V2board
