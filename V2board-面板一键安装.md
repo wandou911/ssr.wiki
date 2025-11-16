@@ -4,6 +4,12 @@
 
 `firewall-cmd --zone=public --add-port=端口号/tcp --permanent`
 
+#### 2.1 选择记录类型 一般A记录即可
+#### 2.2 输入要解析的域名 
+比如example.com 此时只需要输入 @ 即可
+
+或者www.example.com 此时输入 www 即可
+
 ### 3、安装宝塔面板国际版，官网地址：【[点击进入](https://www.aapanel.com/new/index.html)】
 
 本次搭建用的是CentOS系统
