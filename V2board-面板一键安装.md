@@ -28,7 +28,7 @@
 [ aaPanel](https://) 面板 > App Store > 找到PHP 7.4点击Setting > Install extentions > redis,fileinfo 进行安装。
 #### 3.3 解除被禁止的函数
 
-aaPanel 面板 > App Store > 找到PHP 7.4点击Setting > Disabled functions 将 putenv proc_open pcntl_alarm pcntl_signal 从列表中删除。
+aaPanel 面板 > App Store > 找到PHP 7.4点击Setting > Disabled functions 将 <mark>putenv</mark>proc_open pcntl_alarm pcntl_signal 从列表中删除。
 
 #### 3.4 添加站点
 
