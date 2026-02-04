@@ -54,7 +54,7 @@ listen = 127.0.0.1:9999
 `pecl install redis`
 
 2 安装redis服务器
-`brew install redis`
+`brew install php-redis`
 
 3 修改php.ini 添加
 
