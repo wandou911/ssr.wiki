@@ -112,7 +112,7 @@ brew services restart php
 brew services restart redis
 ```
 
-# 部署成功后，进入 XBoard 的后台。
+# 进入 XBoard 的后台。
 
 通常本地地址是：
 
