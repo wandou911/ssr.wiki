@@ -32,7 +32,14 @@ cd Xboard
 # 📥 三、安装 PHP 依赖
 `composer install`
 
-如果报错，大概率是 PHP 扩展问题（我可以帮你逐个修）
+如果报错，大概率是 PHP 扩展问题
+1️⃣ composer install 报错
+
+👉 PHP 版本不对（建议 8.1/8.2）
+```
+brew install php@8.2
+brew link php@8.2 --force
+```
 
 # ⚙️ 四、配置环境文件
 `cp .env.example .env`
