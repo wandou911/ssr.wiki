@@ -72,7 +72,17 @@ exit;
 
 `php artisan db:seed`
 
-# 🚀 八、启动项目
+# 🚀 八、安装
+
+`php artisan xboard:install`
+
+安装完成
+
+管理员邮箱：admin@demo.com
+管理员密码：f06d30afb215c9d0034e0eebe9e3ca27
+访问 http(s)://你的站点/44ba801d 进入管理面板
+
+# 🚀 九、启动项目
 
 `php artisan serve`
 
@@ -112,24 +122,6 @@ brew services restart php
 brew services restart redis
 ```
 
-# 进入 XBoard 的后台。
-
-通常本地地址是：
-
-`http://127.0.0.1:8000`
-
-或者：
-
-`http://localhost:8000`
-🔐 后台登录入口
-
-XBoard 常见后台路径：
-
-/admin
-
-所以你试：
-
-`http://127.0.0.1:8000/admin`
 
 ## 添加管理员
 
@@ -159,6 +151,5 @@ UPDATE v2_user
 SET is_admin=1
 WHERE email='你的邮箱';
 ```
-🚪 然后登录后台
-`http://127.0.0.1:8000/admin`
+
   
