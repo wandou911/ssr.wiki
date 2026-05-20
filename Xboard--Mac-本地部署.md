@@ -1,4 +1,4 @@
-#🍎 一、Mac 环境准备（一次性）
+# 🍎 一、Mac 环境准备（一次性）
 
 ## 1. 安装 Homebrew（如果没有）
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
