@@ -2,6 +2,10 @@
 
 ## 1. 安装 Homebrew（如果没有）
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
+
+配置环境变量 ~/.bash_profile
+`eval "$(/opt/homebrew/bin/brew shellenv zsh)"`
+
 ## 2. 安装必须组件
 `brew install php composer mysql redis node git`
 ## 3. 启动服务
