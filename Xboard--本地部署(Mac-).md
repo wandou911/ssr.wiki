@@ -147,11 +147,11 @@ XBoard 常见后台路径：
 
 选择数据库：
 
-USE xboard;
+`USE xboard;`
 
 查看用户：
 
-SELECT id,email,is_admin FROM v2_user;
+`SELECT id,email,is_admin FROM v2_user;`
 
 修改：
 ```
