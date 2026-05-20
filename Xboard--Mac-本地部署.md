@@ -79,3 +79,85 @@ exit;
 打开：
 
 👉 http://127.0.0.1:8000
+
+
+ Class "Redis" not found 报错
+
+安装 php redis 扩展
+🍎 Mac（Homebrew）
+
+先看 PHP 版本：
+
+`php -v`
+
+然后安装：
+
+`pecl install redis`
+
+如果 pecl 没有：
+
+`brew install php-redis`
+🔧 然后启用扩展
+
+找到 php.ini：
+
+`php --ini`
+
+加一行：
+
+`extension=redis`
+🔁 重启服务
+```
+brew services restart php
+brew services restart redis
+```
+
+# 部署成功后，下一步一般是进入 XBoard 的后台。
+
+通常本地地址是：
+
+http://127.0.0.1:8000
+
+或者：
+
+http://localhost:8000
+🔐 后台登录入口
+
+XBoard 常见后台路径：
+
+/admin
+
+所以你试：
+
+http://127.0.0.1:8000/admin
+
+## 添加管理员
+
+注册一个普通账号：
+
+http://127.0.0.1:8000/#/register
+
+然后去数据库把它改成管理员。
+
+🧱 MySQL 改管理员
+
+进入 MySQL：
+
+mysql -u root
+
+选择数据库：
+
+USE xboard;
+
+查看用户：
+
+SELECT id,email,is_admin FROM v2_user;
+
+修改：
+
+UPDATE v2_user
+SET is_admin=1
+WHERE email='你的邮箱';
+🚪 然后登录后台
+http://127.0.0.1:8000/admin
+  
