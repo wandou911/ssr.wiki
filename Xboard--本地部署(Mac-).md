@@ -40,8 +40,29 @@ cd Xboard
 brew install php@8.2
 brew link php@8.2 --force
 ```
+# 四、子仓库同步更新
+`git submodule update --init --recursive --force`
 
-# ⚙️ 四、配置环境文件
+# 🚀 五、安装
+
+`php artisan xboard:install`
+
+安装完成
+
+管理员邮箱：admin@demo.com
+管理员密码：f06d30afb215c9d0034e0eebe9e3ca27
+访问 http(s)://你的站点/44ba801d 进入管理面板
+
+# 🚀 六、启动项目
+
+`php artisan serve`
+
+打开：
+
+👉 http://127.0.0.1:8000
+
+# 其他手动配置 
+## ⚙️ 配置环境文件
 `cp .env.example .env`
 
 修改 .env：
@@ -52,7 +73,7 @@ DB_DATABASE=xboard
 DB_USERNAME=root
 DB_PASSWORD=
 ```
-# 🧱 五、创建数据库
+## 🧱 创建数据库
 
 进入 MySQL：
 
@@ -63,33 +84,16 @@ DB_PASSWORD=
 CREATE DATABASE xboard;
 exit;
 ```
-# 🔑 六、生成 key
+## 🔑 生成 key
 `php artisan key:generate`
-# 🧬 七、跑数据库迁移
+## 🧬 跑数据库迁移
 `php artisan migrate`
 
 如果有 seed：
 
 `php artisan db:seed`
 
-# 🚀 八、安装
-
-`php artisan xboard:install`
-
-安装完成
-
-管理员邮箱：admin@demo.com
-管理员密码：f06d30afb215c9d0034e0eebe9e3ca27
-访问 http(s)://你的站点/44ba801d 进入管理面板
-
-# 🚀 九、启动项目
-
-`php artisan serve`
-
-打开：
-
-👉 http://127.0.0.1:8000
-
+# 报错
 
 ## Class "Redis" not found 报错
 
