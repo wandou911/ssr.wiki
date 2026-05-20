@@ -40,7 +40,7 @@ cd Xboard
 brew install php@8.2
 brew link php@8.2 --force
 ```
-# 四、子仓库同步更新
+# 🔁 四、子仓库同步更新
 `git submodule update --init --recursive --force`
 
 # 🚀 五、安装
