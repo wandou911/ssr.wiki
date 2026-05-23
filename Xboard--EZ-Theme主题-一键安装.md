@@ -23,7 +23,18 @@ Cloudflare官网：[点击进入](https://dash.cloudflare.com/login)
 
 `yum install -y wget && wget -O install.sh http://www.aapanel.com/script/install_6.0_en.sh && bash install.sh aapanel`
 
+所需安装的插件:
+
+Nginx
+
+
 # 4、EZ Theme静态部署
+
+```
+git clone https://github.com/EZTHEME/EZ_THEME.git
+
+npm run build
+```
 
 ## 步骤 1：创建站点
 
