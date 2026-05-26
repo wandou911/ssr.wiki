@@ -1,5 +1,9 @@
 # Xboard Deployment Guide for aaPanel Environment
 
+安装成功记得 备份
+.env 文件
+
+
 ## Table of Contents
 1. [Requirements](#requirements)
 2. [Quick Deployment](#quick-deployment)
@@ -99,6 +103,25 @@ location ~ .*\.(js|css)?$
 }
 ```
 
+其他配置
+
+```
+location ^~ / {
+    proxy_pass http://127.0.0.1:7001;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Real-PORT $remote_port;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header Host $http_host;
+    proxy_set_header Scheme $scheme;
+    proxy_set_header Server-Protocol $server_protocol;
+    proxy_set_header Server-Name $server_name;
+    proxy_set_header Server-Addr $server_addr;
+    proxy_set_header Server-Port $server_port;
+    proxy_cache off;
+}
+```
 ## Detailed Configuration
 
 ### 1. Configure Daemon Process
