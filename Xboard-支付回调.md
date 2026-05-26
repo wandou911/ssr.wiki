@@ -4,7 +4,7 @@
 四、服务器 nginx 配置
 
 新增站点：
-
+```
 server {
     listen 80;
     server_name notify.example.com;
@@ -24,7 +24,7 @@ server {
     }
 }
 
-
+```
 📌 重点
 这个站点：
 
