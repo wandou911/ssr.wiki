@@ -105,3 +105,9 @@ curl -X POST \
 curl -X POST \
 "http://你的域名/api/v1/guest/payment/notify/alipay/{uuid}" \
 -d "out_trade_no=test&trade_status=TRADE_SUCCESS"
+
+
+### 参考链接
+
+1 [Xboard使用前后端分离主题导致支付跳转问题处理](https://blog.litekin.org/archives/xboard-shi-yong-qian-hou-duan-fen-chi-zhu-ti-dao-zhi-zhi-fu-zhuan-tiaowen-ti-chu-li)
+2 [支付宝支付成功但不回调，订单显示未支付](https://github.com/cedar2025/Xboard/issues/298)
