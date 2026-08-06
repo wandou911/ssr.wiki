@@ -88,3 +88,37 @@ location / {
 > 点击 申请 并等待证书颁发
 > 开启 强制HTTPS
 
+# 5、EZ Theme主题
+## 开发
+### 安装依赖
+`npm install`
+### 开发环境运行
+`npm run dev`
+### 生产环境构建
+`npm run build`
+## 自定义配置
+### 主题配置
+
+主题颜色、API和其他配置可以在 src/config 下文件中修改。
+
+
+ ### 域名白名单配置
+文件路径: `src/utils/baseConfig.js`
+
+这个文件包含了授权域名的白名单列表：
+```
+// 授权的前端域名列表
+export const AUTHORIZED_DOMAINS = [
+  'localhost',
+  '127.0.0.1',
+  // 在此处添加您授权的其他域名
+];
+
+```
+
+### 参考链接
+
+1 [EZ THEME V2Board User 前端项目](https://github.com/EZTHEME/EZ_THEME)
+
+
+
