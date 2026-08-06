@@ -45,18 +45,19 @@ npm run build
 点击 提交 创建站点
 
 ## 步骤 2：上传文件
-
-> 在网站列表中找到刚创建的站点
-> 点击 根目录 进入文件管理
-> 删除默认的 index.html 等文件
-> 将构建后的 dist 目录中的所有文件上传到网站根目录
-> 网站根目录/
-> ├── index.html
-> ├── flags
-> ├── server
-> ├── assets
-> ├── theme
-> └── ...
+```
+在网站列表中找到刚创建的站点
+点击 根目录 进入文件管理
+删除默认的 index.html 等文件
+将构建后的 dist 目录中的所有文件上传到网站根目录
+网站根目录/
+ ├── index.html
+ ├── flags
+ ├── server
+ ├── assets
+ ├── theme
+ └── ...
+```
 ## 步骤 3: 配置Nginx
 点击网站「设置」→「配置文件」
 在server块中添加以下配置：
@@ -88,7 +89,7 @@ location / {
 > 点击 申请 并等待证书颁发
 > 开启 强制HTTPS
 
-# 5、EZ Theme主题
+# 5、EZ Theme主题配置
 ## 开发
 ### 安装依赖
 `npm install`
